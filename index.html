@@ -93,6 +93,11 @@ h1,h2,.disp{font-family:Rubik,Heebo,sans-serif}
 .chip .d{display:block;color:#FBB61B;font-size:11.5px;font-weight:700}
 .chip .t{display:block;font-size:19px;font-weight:800;line-height:1.25}
 .chip .h{display:block;color:#e5c4c8;font-size:12px}
+.langbtn{width:100%;margin:2px 0 10px;background:rgba(251,182,27,.14);border:1px solid rgba(251,182,27,.6);color:#FBB61B;font-weight:800;font-size:15px;padding:11px;border-radius:14px;min-height:48px;transition:background .2s ease,transform .15s ease}
+.langbtn:hover{background:rgba(251,182,27,.28)}
+.langbtn:active{transform:scale(.97)}
+.hoveracts .langbtn{margin:0;background:rgba(10,2,4,.65);backdrop-filter:blur(4px)}
+.details-actions .langbtn{flex:1;margin:0;border-radius:999px;min-height:54px;font-size:16px}
 .more{margin-top:10px;width:100%;background:rgba(251,182,27,.12);border:1px solid rgba(251,182,27,.45);color:#FBB61B;font-weight:800;font-size:15.5px;padding:12px;border-radius:14px;min-height:50px}
 .empty{text-align:center;color:#d8b7bb;padding:40px 16px;font-size:17px}
 
@@ -190,7 +195,7 @@ footer a{color:#fff}
  .card .info{padding:12px 14px 15px}
  .card h3{font-size:17.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .card .tag,.card .nextline{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
- .card .chips,.card .more{display:none}
+ .card .chips,.card .more,.card .info .langbtn{display:none}
  .hoveracts{display:flex;flex-direction:column;gap:9px;position:absolute;inset:0;z-index:2;padding:14px;justify-content:flex-end;background:linear-gradient(to top,rgba(12,2,5,.96) 8%,rgba(12,2,5,.55) 48%,transparent 78%);border-radius:14px 14px 0 0;opacity:0;pointer-events:none;transition:opacity .3s ease}
  .hoveracts .ha-title{font-family:Rubik,sans-serif;font-weight:800;font-size:18px;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.8)}
  .hoveracts .ha-meta{color:#ffd9dc;font-size:13.5px}
@@ -215,7 +220,40 @@ footer a{color:#fff}
  .card:hover,.card:focus-within{transform:scale(1.24) translateY(-10px);z-index:30;box-shadow:0 26px 60px rgba(0,0,0,.75);border-color:rgba(251,182,27,.65)}
  .card:hover .hoveracts,.card:focus-within .hoveracts{opacity:1;pointer-events:auto}
 }
+
+/* ===== MOBILE: floating mini trailer while scrolling ===== */
+.mini-close{display:none}
+@media(max-width:1023px){
+ :root{--mini-w:min(38vw,148px);--mini-h:calc(var(--mini-w)*9/16)}
+ .hero .vid{transition:width .45s cubic-bezier(.21,.61,.35,1),height .45s cubic-bezier(.21,.61,.35,1),top .45s cubic-bezier(.21,.61,.35,1),bottom .45s cubic-bezier(.21,.61,.35,1),left .45s cubic-bezier(.21,.61,.35,1),border-radius .45s ease,box-shadow .45s ease,opacity .3s ease}
+ body.mini .hero .vid{position:fixed;inset:auto;top:auto;left:12px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:var(--mini-w);height:var(--mini-h);z-index:70;border-radius:14px;overflow:hidden;box-shadow:0 14px 38px rgba(0,0,0,.65),0 0 0 1px rgba(251,182,27,.55);cursor:pointer;background:#000}
+ body.mini .hero .vid iframe{top:0;left:0;width:100%;height:100%;min-width:0;min-height:0;transform:none}
+ body.mini .hero .vid::after{content:'⤢';position:absolute;bottom:5px;inset-inline-end:7px;z-index:2;color:#fff;font-size:13px;text-shadow:0 1px 6px rgba(0,0,0,.9);pointer-events:none}
+ body.mini .mini-close{display:flex;align-items:center;justify-content:center;position:fixed;z-index:71;width:28px;height:28px;min-height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(10,2,4,.78);color:#fff;font-size:15px;line-height:1;padding:0;left:calc(12px + var(--mini-w) - 14px);bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + var(--mini-h) - 14px)}
+ body.mini.mini-dismissed .hero .vid{opacity:0;pointer-events:none}
+ body.mini.mini-dismissed .mini-close{display:none}
+}
+
+/* ===== DESKTOP: elegant side card (drawer), no popup, no layout push ===== */
+@media(min-width:1024px){
+ .modal{display:flex;align-items:stretch;justify-content:flex-end;padding:16px;background:rgba(10,2,4,.55);backdrop-filter:blur(3px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .45s;overscroll-behavior:contain}
+ .modal.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s ease}
+ .modal-box{width:min(560px,44vw);max-width:none;height:100%;max-height:none;border-radius:22px;box-shadow:-24px 0 70px rgba(0,0,0,.6);transform:translateX(calc(-100% - 40px));opacity:.4;transition:transform .55s cubic-bezier(.21,.61,.35,1),opacity .45s ease;overscroll-behavior:contain;scrollbar-width:thin}
+ .modal.open .modal-box{transform:none;opacity:1}
+ .booking-box{width:min(740px,58vw)}
+ /* details: trailer on top, then title / times / book */
+ .details-box{display:flex;flex-direction:column;padding:0 0 22px}
+ .details-box .yt{order:-1;flex:0 0 auto;border-radius:22px 22px 0 0}
+ .details-box .modal-head{padding:18px 22px 0}
+ .details-box #mDays{padding:0 22px}
+ .details-box .details-actions{padding:0 22px}
+ .details-box .chips{gap:8px}
+ /* booking fills the side card */
+ .booking-box{display:flex;flex-direction:column;padding:20px 22px}
+ .booking-box .bookframe{flex:1;height:auto;min-height:0}
+}
 @media(prefers-reduced-motion:reduce){
+ .modal,.modal-box,.hero .vid{transition:none}
  html{scroll-behavior:auto}
  .row{scroll-behavior:auto}
  .card,.hoveracts,.hero-content,.btn{transition:none}
@@ -238,6 +276,7 @@ footer a{color:#fff}
   </div>
   <button class="pausebtn" id="pause" aria-label="השהיית טריילרים">❚❚</button>
   <button class="soundbtn" id="sound" aria-label="הפעלת קול" title="הפעלת קול"></button>
+  <button class="mini-close" id="miniClose" aria-label="הסתרת הטריילר הצף">×</button>
   <div class="hero-content" id="heroContent"></div>
   <div class="dots" id="dots"></div>
 </header>
@@ -278,7 +317,7 @@ footer a{color:#fff}
 </nav>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="פרטי סרט">
-  <div class="modal-box">
+  <div class="modal-box details-box">
     <div class="modal-head">
       <div class="grow"><div class="badge" id="mBadge"></div><h3 id="mTitle"></h3><div class="tag" id="mTag"></div></div>
       <button class="sharebtn" id="mShare">שיתוף</button>
@@ -286,7 +325,7 @@ footer a{color:#fff}
     </div>
     <div class="yt" id="mYt"></div>
     <div id="mDays"></div>
-    <div class="details-actions"><button class="btn btn-red" id="mBook">🎟 הזמנת ההקרנה הקרובה</button></div>
+    <div class="details-actions"><button class="btn btn-red" id="mBook">🎟 הזמנת ההקרנה הקרובה</button><button class="langbtn" id="mLang" style="display:none"></button></div>
   </div>
 </div>
 
@@ -319,6 +358,27 @@ function chip(s,i,j){var p=s.date.split("-");
 
 /* state */
 var cur=0,paused=false,soundOn=false,player=null,playerReady=false,fallback=false,detailsIdx=0;
+/* dubbed (Hebrew) <-> English versions of the same film: one card, Hebrew by default */
+var ALT={},altOn=false;
+function baseTitle(t){return t.replace(/\s*\([^)]*\)\s*$/,'').trim();}
+MOVIES.forEach(function(m,i){
+ MOVIES.forEach(function(n,j){
+  if(i!==j&&baseTitle(m.title)===baseTitle(n.title)
+     &&((/מדובב/.test(m.title)&&/אנגלית/.test(n.title))||(/אנגלית/.test(m.title)&&/מדובב/.test(n.title))))
+    ALT[i]=j;
+ });
+});
+function isDub(i){return /מדובב/.test(MOVIES[i].title);}
+function hiddenVariant(i){return ALT[i]!==undefined&&((altOn&&isDub(i))||(!altOn&&!isDub(i)));}
+function langLabel(i){return isDub(i)?'🌐 באנגלית ללא דיבוב':'🌐 חזרה למדובב בעברית';}
+function toggleLang(fromIdx){
+ if(ALT[fromIdx]===undefined)return;
+ altOn=!altOn;
+ var target=ALT[fromIdx];
+ render();paintDots();
+ if(cur===fromIdx||cur===target)show(target);
+ if(modal.classList.contains('open'))openDetails(target);
+}
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)paused=true;
 
 /* cards + filter */
@@ -338,12 +398,14 @@ function cardHTML(m,i,entries){
   +'<div class="ha-btns"><button class="ha-book" data-book="'+i+':'+entries[0].j+'">🎟 כרטיסים</button>'
   +'<button data-poster="'+i+'">▷ טריילר</button>'
   +'<button data-open="'+i+'">פרטים</button></div>'
+  +(ALT[i]!==undefined?'<button class="langbtn" data-langtoggle="'+i+'">'+langLabel(i)+'</button>':'')
   +'</div></div>'
   +'<div class="info">'
   +(m.badge?'<div class="badge">'+m.badge+'</div>':'')
   +'<h3>'+esc(m.title)+'</h3>'
   +(m.tag?'<div class="tag">'+esc(m.tag)+'</div>':'')
   +'<div class="nextline">הקרנה קרובה: <b>'+DAYNAME[first.date]+' '+first.time+'</b> · '+hallName(first.hall)+'</div>'
+  +(ALT[i]!==undefined?'<button class="langbtn" data-langtoggle="'+i+'">'+langLabel(i)+'</button>':'')
   +'<div class="chips">'+shown.map(function(e){return chip(e.s,i,e.j);}).join('')+'</div>'
   +'<button class="more" data-open="'+i+'">'+label+'</button></div></article>';
 }
@@ -353,7 +415,7 @@ function render(){
   groups=[
    {t:'הבכורות של השבוע',test:function(m){return m.badge==='בכורה';}},
    {t:'חדש בקולנוע',test:function(m){return m.badge==='חדש בקולנוע';}},
-   {t:'לכל המשפחה',test:function(m){return /מדובב/.test(m.title+' '+(m.tag||''))||m.badge==='לילדים ומדובבים';}},
+   {t:'לכל המשפחה',test:function(m){return /מדובב/.test(m.title+' '+(m.tag||''))||m.badge==='לילדים ומדובבים'||(/אנגלית/.test(m.title)&&MOVIES.some(function(n){return baseTitle(n.title)===baseTitle(m.title)&&/מדובב/.test(n.title);}));}},
    {t:'כל הסרטים השבוע',test:function(){return true;}}
   ];
  }else{
@@ -364,6 +426,7 @@ function render(){
  groups.forEach(function(g,gi){
   var cards='';
   MOVIES.forEach(function(m,i){
+   if(hiddenVariant(i))return;
    if(!g.test(m))return;
    var entries=m.shows.map(function(s,j){return {s:s,j:j};}).filter(function(e){return filter==='all'||e.s.date===filter;});
    if(!entries.length)return;
@@ -398,7 +461,13 @@ function syncCards(){grid.querySelectorAll('.card').forEach(function(c){c.classL
 var hero=document.getElementById('hero'),vid=document.getElementById('vid'),
     hc=document.getElementById('heroContent'),dots=document.getElementById('dots'),
     pBtn=document.getElementById('pause'),sBtn=document.getElementById('sound');
-dots.innerHTML=MOVIES.map(function(m,i){return '<button data-i="'+i+'" aria-label="טריילר: '+esc(m.title)+'"><i></i></button>';}).join('');
+function paintDots(){
+ dots.innerHTML=MOVIES.map(function(m,i){
+  return hiddenVariant(i)?'':'<button data-i="'+i+'" aria-label="טריילר: '+esc(m.title)+'"><i></i></button>';
+ }).join('');
+ dots.querySelectorAll('button').forEach(function(d){d.classList.toggle('on',+d.dataset.i===cur);});
+}
+paintDots();
 
 var ICO_MUTE='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4L13.8 12l-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4L16.6 12z"/></svg>';
 var ICO_SOUND='<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
@@ -435,15 +504,17 @@ function show(i){
   +(m.tag?'<div class="genre">'+esc(m.tag)+'</div>':'')
   +(n?'<div class="next">הקרנה קרובה: '+DAYNAME[n.date]+' '+n.time+' · '+hallName(n.hall)+'</div>':'')
   +'<div class="hero-btns"><button class="btn btn-ghost" data-open="'+cur+'">▷ טריילר מלא</button>'
-  +(n?'<button class="btn btn-red" data-book="'+cur+':0">🎟 כרטיסים</button>':'')+'</div>';
- dots.querySelectorAll('button').forEach(function(d,j){d.classList.toggle('on',j===cur);});
+  +(n?'<button class="btn btn-red" data-book="'+cur+':0">🎟 כרטיסים</button>':'')
+  +(ALT[cur]!==undefined?'<button class="btn btn-ghost" data-langtoggle="'+cur+'">'+langLabel(cur)+'</button>':'')
+  +'</div>';
+ dots.querySelectorAll('button').forEach(function(d){d.classList.toggle('on',+d.dataset.i===cur);});
  syncCards();
  var bb=document.getElementById('bbBook');
  if(bb&&n){bb.dataset.book=cur+':0';bb.setAttribute('aria-label','כרטיסים ל'+m.title+' '+DAYNAME[n.date]+' '+n.time);}
  loadHeroVideo();
  wake();
 }
-function next(){show(cur+1);}
+function next(){var n=cur;do{n=(n+1)%MOVIES.length;}while(hiddenVariant(n));show(n);}
 
 window.onYouTubeIframeAPIReady=function(){
  player=new YT.Player('ytHero',{
@@ -513,16 +584,20 @@ function openDetails(i){
      +entries.map(function(e){return chip(e.s,i,e.j);}).join('')+'</div>';
  });
  document.getElementById('mDays').innerHTML=html;
+ var langBtn=document.getElementById('mLang');
+ langBtn.style.display=ALT[i]!==undefined?'':'none';
+ if(ALT[i]!==undefined)langBtn.textContent=langLabel(i);
  var n=m.shows[0],bookBtn=document.getElementById('mBook');
  bookBtn.style.display=n?'':'none';
  if(n)bookBtn.textContent='🎟 הזמנה להקרנה הקרובה · '+DAYNAME[n.date]+' '+n.time;
  booking.classList.remove('open');document.getElementById('bFrame').src='about:blank';
  modal.classList.add('open');pauseHeroForModal();
 }
-function closeDetails(){modal.classList.remove('open');document.getElementById('mYt').innerHTML='';resumeHero();}
+function closeDetails(){modal.classList.remove('open');setTimeout(function(){if(!modal.classList.contains('open'))document.getElementById('mYt').innerHTML='';},560);resumeHero();}
 document.getElementById('modalX').onclick=closeDetails;
 modal.addEventListener('click',function(e){if(e.target===modal)closeDetails();});
 document.getElementById('mBook').onclick=function(){openBooking(detailsIdx,0);};
+document.getElementById('mLang').onclick=function(){toggleLang(detailsIdx);};
 document.getElementById('mShare').onclick=function(){
  var m=MOVIES[detailsIdx],btn=this;
  var text='🎬 '+m.title+' בקולנוע אילת\n'+m.shows.slice(0,3).map(function(s){return dateLabel(s.date)+' '+s.time+' · '+hallName(s.hall);}).join(' · ')
@@ -543,7 +618,7 @@ function openBooking(i,j){
  modal.classList.remove('open');document.getElementById('mYt').innerHTML='';
  booking.classList.add('open');pauseHeroForModal();
 }
-function closeBooking(){booking.classList.remove('open');document.getElementById('bFrame').src='about:blank';resumeHero();}
+function closeBooking(){booking.classList.remove('open');setTimeout(function(){if(!booking.classList.contains('open'))document.getElementById('bFrame').src='about:blank';},560);resumeHero();}
 document.getElementById('bookingX').onclick=closeBooking;
 booking.addEventListener('click',function(e){if(e.target===booking)closeBooking();});
 document.getElementById('bBack').onclick=function(){openDetails(detailsIdx);};
@@ -555,6 +630,8 @@ document.addEventListener('keydown',function(e){
 
 /* global clicks: poster / details / booking */
 document.addEventListener('click',function(e){
+ var lt=e.target.closest('[data-langtoggle]');
+ if(lt){toggleLang(+lt.dataset.langtoggle);return;}
  var p=e.target.closest('[data-poster]');
  if(!p&&!e.target.closest('button,a')){
    var card=e.target.closest('.card');
@@ -562,8 +639,10 @@ document.addEventListener('click',function(e){
  }
  if(p){
    paused=false;paintControls();
+   document.body.classList.remove('mini-dismissed');
    show(+(p.dataset.poster!==undefined?p.dataset.poster:p.dataset.i));
-   window.scrollTo({top:0,behavior:'smooth'});
+   if(!(window.innerWidth<1024&&document.body.classList.contains('mini')))
+     window.scrollTo({top:0,behavior:'smooth'});
    return;
  }
  var b=e.target.closest('[data-book]');
@@ -581,10 +660,18 @@ grid.addEventListener('click',function(e){
 var topbar=document.querySelector('.topbar');
 var waDismissed=false;
 function paintNav(){topbar.classList.toggle('scrolled',window.scrollY>40);
+ var isMini=window.innerWidth<1024&&window.scrollY>hero.offsetHeight*0.78;
+ if(!isMini)document.body.classList.remove('mini-dismissed');
+ document.body.classList.toggle('mini',isMini);
  document.getElementById('waBubble').classList.toggle('show',!waDismissed&&window.scrollY>window.innerHeight*0.75);}
 window.addEventListener('scroll',paintNav,{passive:true});paintNav();
 window.addEventListener('resize',updateRowArrows);
 
+document.getElementById('miniClose').onclick=function(e){e.stopPropagation();document.body.classList.add('mini-dismissed');};
+vid.addEventListener('click',function(){
+ if(document.body.classList.contains('mini')&&window.innerWidth<1024)
+  window.scrollTo({top:0,behavior:'smooth'});
+});
 paintControls();
 show(0);
 document.getElementById('waClose').onclick=function(){waDismissed=true;document.getElementById('waBubble').classList.remove('show');};
