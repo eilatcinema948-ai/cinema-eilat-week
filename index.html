@@ -112,6 +112,12 @@ html.a11y-stop .loadbar{display:none}
 .langbtn:active{transform:scale(.97)}
 .hoveracts .langbtn{margin:0;background:rgba(10,2,4,.65);backdrop-filter:blur(4px)}
 .details-actions .langbtn{flex:1;margin:0;border-radius:999px;min-height:54px;font-size:16px}
+.engage{display:flex;gap:8px;margin:2px 0 10px}
+.engage button{border-radius:999px;border:1px solid #5a2430;background:rgba(72,26,34,.55);color:#ffd9dc;font-weight:700;font-size:13.5px;padding:8px 14px;min-height:44px;transition:background .2s ease,border-color .2s ease,transform .15s ease}
+.engage button:active{transform:scale(.96)}
+.engage .heart{flex:1}
+.engage .heart.on{background:#E31E24;border-color:#E31E24;color:#fff}
+.engage .cardshare{flex:0 0 auto}
 .empty{text-align:center;color:#d8b7bb;padding:40px 16px;font-size:17px}
 
 /* ===== PROMO + FOOTER ===== */
@@ -204,6 +210,8 @@ footer a{color:#fff}
  .card .titlebtn{display:block;width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
  .card .tag,.card .nextline{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
  .card .chips,.card .info .langbtn{display:none}
+ .engage{margin:8px 0 0}
+ .engage button{font-size:12.5px;padding:6px 10px;min-height:40px}
  .hoveracts{display:flex;flex-direction:column;gap:9px;position:absolute;inset:0;z-index:2;padding:14px;justify-content:flex-end;background:linear-gradient(to top,rgba(12,2,5,.96) 8%,rgba(12,2,5,.55) 48%,transparent 78%);border-radius:14px 14px 0 0;opacity:0;pointer-events:none;transition:opacity .3s ease}
  .hoveracts .ha-title{font-family:Rubik,sans-serif;font-weight:800;font-size:18px;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.8)}
  .hoveracts .ha-meta{color:#ffd9dc;font-size:13.5px}
@@ -397,6 +405,8 @@ html.a11y-contrast .filters{background:#000;border-color:#fff}
 html.a11y-contrast .filters button{background:#000;border-color:#fff;color:#fff}
 html.a11y-contrast .filters button.on{background:#E31E24;border-color:#fff}
 html.a11y-contrast .langbtn{background:#000;border:2px solid #FFD34D;color:#FFD34D}
+html.a11y-contrast .engage button{background:#000;border:2px solid #fff;color:#fff}
+html.a11y-contrast .engage .heart.on{background:#E31E24;border-color:#fff}
 html.a11y-links a,html.a11y-links .chip{text-decoration:underline;text-underline-offset:3px}
 html.a11y-links a{outline:2px solid #FBB61B;outline-offset:2px}
 html.a11y-stop *,html.a11y-stop *::before,html.a11y-stop *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -524,6 +534,8 @@ html.a11y-stop{scroll-behavior:auto}
       <li>מערכת הזמנת הכרטיסים (Smarticket) מוטמעת משירות חיצוני; אם נתקלתם בקושי בהזמנה, אפשר להזמין גם בטלפון בקופה.</li>
       <li>ייתכן שחלקים מסוימים באתר טרם הונגשו במלואם. אנו ממשיכים לשפר את הנגישות, והצהרה זו אינה התחייבות לעמידה מלאה בכל דרישות התקן.</li>
     </ul>
+    <h4>פרטיות ומדידה אנונימית</h4>
+    <p>לשיפור השירות נאספים באתר נתוני שימוש אנונימיים בלבד — למשל אילו סרטים וטריילרים נצפו ואילו שעות הקרנה נלחצו — בלי שם, טלפון או כל מידע אישי מזהה.</p>
     <h4>פנייה בנושא נגישות</h4>
     <p>נתקלתם בבעיית נגישות או שיש לכם הצעה לשיפור? פנו לרכז הנגישות דרך קופת הקולנוע בטלפון <a class="phone" href="tel:089313592">08-931-3592</a> (א׳–ה׳ 15:30–21:00 · שבת 11:00–21:00), ונשתדל לטפל בפנייה בהקדם.</p>
     <p class="updated">ההצהרה עודכנה בדצמבר 2026.</p>
@@ -563,11 +575,133 @@ function toggleLang(fromIdx){
  if(ALT[fromIdx]===undefined)return;
  altOn=!altOn;
  var target=ALT[fromIdx];
+ trackMovie('language_toggle',target,{value:altOn?'english':'dubbed'});
  render();paintDots();
  if(cur===fromIdx||cur===target)show(target);
  if(modal.classList.contains('open'))openDetails(target);
 }
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)paused=true;
+
+/* ===== Anonymous internal measurement + light engagement =====
+   Events go to /api/track as {event, movie, day, time, hall, value, ts,
+   session}. The session id is random per page load; no name, phone or any
+   personal data is ever sent. */
+var SESSION_ID=(window.crypto&&crypto.randomUUID)?crypto.randomUUID()
+ :(Date.now().toString(36)+Math.random().toString(36).slice(2,12));
+function track(event,data){
+ data=data||{};
+ var payload={event:event,movie:data.movie||null,day:data.day||null,
+  time:data.time||null,hall:(data.hall===undefined?null:data.hall),
+  value:(data.value===undefined?null:data.value),ts:Date.now(),session:SESSION_ID};
+ try{
+  var body=JSON.stringify(payload);
+  if(navigator.sendBeacon){
+   navigator.sendBeacon('/api/track',new Blob([body],{type:'application/json'}));
+  }else if(window.fetch){
+   fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
+  }
+ }catch(e){}
+}
+function trackMovie(event,i,extra){
+ var d={movie:MOVIES[i]?MOVIES[i].title:null};
+ if(extra)for(var k in extra)d[k]=extra[k];
+ track(event,d);
+}
+function trackShow(event,i,j,extra){
+ var sh=MOVIES[i]&&MOVIES[i].shows[j];
+ var d={movie:MOVIES[i]?MOVIES[i].title:null,
+  day:sh?sh.date:null,time:sh?sh.time:null,hall:sh?sh.hall:null};
+ if(extra)for(var k in extra)d[k]=extra[k];
+ track(event,d);
+}
+track('page_view',{value:window.innerWidth<=759?'mobile':(window.innerWidth<1024?'tablet':'desktop')});
+
+/* 'בא לי לראות' marks, kept locally on this device only */
+var interestSet={};
+try{(JSON.parse(localStorage.getItem('cinemaeilat-interest')||'[]')).forEach(function(x){interestSet[x]=true;});}catch(e){}
+function isInterested(i){return !!interestSet[MOVIES[i].slug];}
+function toggleInterest(i,btn){
+ var on=!isInterested(i);
+ if(on)interestSet[MOVIES[i].slug]=true;else delete interestSet[MOVIES[i].slug];
+ try{localStorage.setItem('cinemaeilat-interest',JSON.stringify(Object.keys(interestSet)));}catch(e){}
+ if(btn){
+  btn.classList.toggle('on',on);
+  btn.setAttribute('aria-pressed',on);
+  btn.innerHTML='<span aria-hidden="true">'+(on?'♥':'♡')+'</span> בא לי לראות';
+ }
+ trackMovie('interest_click',i,{value:on?1:0});
+}
+function shareMovie(i,btn,source){
+ var m=MOVIES[i];
+ trackMovie('share_click',i,{value:source});
+ var text='🎬 '+m.title+' בקולנוע אילת\n'+m.shows.slice(0,3).map(function(sh){return dateLabel(sh.date)+' '+sh.time+' · '+hallName(sh.hall);}).join(' · ')
+   +(m.yt?'\nטריילר: https://youtu.be/'+m.yt:'');
+ function done(){
+  if(!btn)return;
+  var old=btn.textContent;btn.textContent='הועתק ✓';
+  setTimeout(function(){btn.textContent=old;},2000);
+ }
+ if(navigator.share){navigator.share({title:m.title+' – קולנוע אילת',text:text}).catch(function(){});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(done).catch(function(){});}
+}
+
+/* movie_visible: a card at least half on screen for a full second, once per film */
+var visibleSent={},visibleTimers={},visibleObserver=null;
+function observeCards(){
+ if(!window.IntersectionObserver)return;
+ if(!visibleObserver){
+  visibleObserver=new IntersectionObserver(function(entries){
+   entries.forEach(function(en){
+    var i=+en.target.dataset.i;
+    if(en.isIntersecting&&en.intersectionRatio>=0.5){
+     if(visibleSent[i]||visibleTimers[i])return;
+     visibleTimers[i]=setTimeout(function(){
+      delete visibleTimers[i];
+      if(visibleSent[i])return;
+      visibleSent[i]=true;
+      trackMovie('movie_visible',i);
+     },1000);
+    }else if(visibleTimers[i]){
+     clearTimeout(visibleTimers[i]);delete visibleTimers[i];
+    }
+   });
+  },{threshold:[0.5]});
+ }
+ visibleObserver.disconnect();
+ grid.querySelectorAll('.card').forEach(function(c){visibleObserver.observe(c);});
+}
+
+/* scroll_depth at 25/50/75/100, once each */
+var depthSent={};
+window.addEventListener('scroll',function(){
+ var doc=document.documentElement;
+ var max=doc.scrollHeight-window.innerHeight;
+ if(max<=0)return;
+ var pct=Math.min(100,Math.round(window.scrollY/max*100));
+ [25,50,75,100].forEach(function(mark){
+  if(pct>=mark&&!depthSent[mark]){depthSent[mark]=true;track('scroll_depth',{value:mark});}
+ });
+},{passive:true});
+
+/* trailer progress marks, reset on every film switch in show() */
+var progressMarks={},lastPlayTrack={i:-1,ts:0};
+setInterval(function(){
+ if(fallback||paused||document.hidden||anyModalOpen())return;
+ var s=slots[cur];
+ if(!s||!s.ready||!s.player)return;
+ try{
+  if(s.player.getPlayerState()!==1)return;
+  var dur=s.player.getDuration(),t=s.player.getCurrentTime();
+  if(!dur||dur<10)return;
+  var pct=t/dur*100;
+  [25,50,75].forEach(function(mark){
+   if(pct>=mark&&!progressMarks[mark]){
+    progressMarks[mark]=true;
+    trackMovie('trailer_progress',cur,{value:mark});
+   }
+  });
+ }catch(e){}
+},1000);
 
 /* cards + filter */
 var grid=document.getElementById('grid'),filter='all';
@@ -590,6 +724,8 @@ function cardHTML(m,i,entries){
   +'<h3><button class="titlebtn" data-open="'+i+'" aria-label="פרטי הסרט '+esc(m.title)+'">'+esc(m.title)+'</button></h3>'
   +(m.tag?'<div class="tag">'+esc(m.tag)+'</div>':'')
   +'<div class="nextline">הקרנה קרובה: <b>'+DAYNAME[first.date]+' '+first.time+'</b> · '+hallName(first.hall)+'</div>'
+  +'<div class="engage"><button class="heart'+(isInterested(i)?' on':'')+'" data-interest="'+i+'" aria-pressed="'+isInterested(i)+'" aria-label="בא לי לראות: '+esc(m.title)+'"><span aria-hidden="true">'+(isInterested(i)?'♥':'♡')+'</span> בא לי לראות</button>'
+  +'<button class="cardshare" data-share="'+i+'" aria-label="שיתוף הסרט '+esc(m.title)+' והשעות">שיתוף</button></div>'
   +(ALT[i]!==undefined?'<button class="langbtn" data-langtoggle="'+i+'">'+langLabel(i)+'</button>':'')
   +'<div class="chips" tabindex="0" role="group" aria-label="שעות הקרנה של '+esc(m.title)+', גללו הצידה לשעות נוספות">'+entries.map(function(e){return chip(e.s,i,e.j);}).join('')+'</div>'
   +'</div></article>';
@@ -628,6 +764,7 @@ function render(){
    +'<div class="row" data-row="'+gi+'">'+cards+'</div></section>';
  });
  grid.innerHTML=html||'<p class="empty">אין הקרנות ביום הזה.</p>';
+ observeCards();
  updateRowArrows();
  requestAnimationFrame(markChips);
 }
@@ -651,6 +788,7 @@ function updateRowArrows(){
 var fEl=document.getElementById('filters');
 fEl.innerHTML=DAYS.map(function(d){return '<button data-day="'+d[0]+'" aria-pressed="'+(d[0]==='all')+'" aria-label="הצגת הקרנות: '+d[1]+'"'+(d[0]==='all'?' class="on"':'')+'>'+d[1]+'</button>';}).join('');
 fEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filter=b.dataset.day;
+ track('day_filter',{day:filter,value:filter});
  fEl.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});render();});
 render();
 function syncCards(){grid.querySelectorAll('.card').forEach(function(c){c.classList.toggle('active',+c.dataset.i===cur);});}
@@ -719,12 +857,19 @@ function makePlayer(i){
     },
     onStateChange:function(e){
      if(e.data===YT.PlayerState.PLAYING){
-      if(i===cur){applySound(s);reveal(i);scheduleWarm(700);}
+      if(i===cur){applySound(s);reveal(i);scheduleWarm(700);
+       if(lastPlayTrack.i!==i||Date.now()-lastPlayTrack.ts>1500){
+        lastPlayTrack={i:i,ts:Date.now()};
+        trackMovie('trailer_play',i,{value:'hero'});
+       }}
       else if(warmingIdx===i)finishWarm(i);
       /* primed: keep rolling muted until the click lands */
      }
+     if(e.data===YT.PlayerState.PAUSED&&i===cur&&!anyModalOpen()&&!document.hidden
+        &&!(soundOn&&!gestured&&!paused))trackMovie('trailer_pause',i);
      if(e.data===YT.PlayerState.PAUSED&&i===cur&&soundOn&&!gestured&&!paused
         &&Date.now()-soundAttemptAt<1600)checkSoundBlocked(slots[i]);
+     if(e.data===YT.PlayerState.ENDED&&i===cur)trackMovie('trailer_end',i);
      if(e.data===YT.PlayerState.ENDED&&i===cur&&!paused
         &&!modal.classList.contains('open')&&!booking.classList.contains('open'))next();
     },
@@ -908,6 +1053,7 @@ document.addEventListener('pointerover',function(e){
 
 function show(i){
  cur=((i%MOVIES.length)+MOVIES.length)%MOVIES.length;
+ progressMarks={};
  var m=MOVIES[cur],n=m.shows[0];
  hc.innerHTML='<span class="now">עכשיו בקולנוע!</span><h2>'+esc(m.title)+'</h2>'
   +(m.tag?'<div class="genre">'+esc(m.tag)+'</div>':'')
@@ -946,7 +1092,7 @@ sBtn.onclick=function(){
  if(fallback){if(!paused)activateTrailer(false);}
  else applySound(slots[cur]);
 };
-dots.addEventListener('click',function(e){var b=e.target.closest('button');if(b){paused=false;paintControls();show(+b.dataset.i);}});
+dots.addEventListener('click',function(e){var b=e.target.closest('button');if(b){trackMovie('poster_click',+b.dataset.i,{value:'dot'});paused=false;paintControls();show(+b.dataset.i);}});
 
 /* overlay auto-hide */
 var wakeTimer=null;
@@ -976,6 +1122,7 @@ function modalClosed(){
 function pauseHeroForModal(){if(!paused)pauseCur();}
 function resumeHero(){if(!paused&&!modal.classList.contains('open')&&!booking.classList.contains('open')&&!document.body.classList.contains('mini-dismissed'))activateTrailer(false);}
 function openDetails(i){
+ if(!modal.classList.contains('open'))trackMovie('trailer_play',i,{value:'details'});
  detailsIdx=i;var m=MOVIES[i];
  document.getElementById('mBadge').textContent=m.badge||'';
  document.getElementById('mTitle').textContent=m.title;
@@ -1011,16 +1158,9 @@ function openDetails(i){
 function closeDetails(){modal.classList.remove('open');setTimeout(function(){if(!modal.classList.contains('open'))document.getElementById('mYt').innerHTML='';},560);resumeHero();modalClosed();}
 document.getElementById('modalX').onclick=closeDetails;
 modal.addEventListener('click',function(e){if(e.target===modal)closeDetails();});
-document.getElementById('mBook').onclick=function(){openBooking(detailsIdx,0);};
+document.getElementById('mBook').onclick=function(){trackShow('booking_click',detailsIdx,0,{value:'details'});openBooking(detailsIdx,0);};
 document.getElementById('mLang').onclick=function(){toggleLang(detailsIdx);};
-document.getElementById('mShare').onclick=function(){
- var m=MOVIES[detailsIdx],btn=this;
- var text='🎬 '+m.title+' בקולנוע אילת\n'+m.shows.slice(0,3).map(function(s){return dateLabel(s.date)+' '+s.time+' · '+hallName(s.hall);}).join(' · ')
-   +(m.yt?'\nטריילר: https://youtu.be/'+m.yt:'');
- function done(){btn.textContent='הועתק ✓';setTimeout(function(){btn.textContent='שיתוף';},2000);}
- if(navigator.share){navigator.share({title:m.title+' – קולנוע אילת',text:text}).catch(function(){});}
- else if(navigator.clipboard){navigator.clipboard.writeText(text).then(done).catch(function(){});}
-};
+document.getElementById('mShare').onclick=function(){shareMovie(detailsIdx,this,'details');};
 
 /* booking modal */
 function openBooking(i,j){
@@ -1038,6 +1178,7 @@ function closeBooking(){booking.classList.remove('open');setTimeout(function(){i
 document.getElementById('bookingX').onclick=closeBooking;
 booking.addEventListener('click',function(e){if(e.target===booking)closeBooking();});
 document.getElementById('bBack').onclick=function(){openDetails(detailsIdx);};
+document.getElementById('bNew').addEventListener('click',function(){trackMovie('booking_click',detailsIdx,{value:'external'});});
 function closeStatement(){statement.classList.remove('open');modalClosed();}
 document.getElementById('statementX').onclick=closeStatement;
 statement.addEventListener('click',function(e){if(e.target===statement)closeStatement();});
@@ -1062,6 +1203,12 @@ document.addEventListener('keydown',function(e){
 
 /* global clicks: poster / details / booking */
 document.addEventListener('click',function(e){
+ var wa=e.target.closest('a[href*="shorturl.at/ERWIi"]');
+ if(wa)track('whatsapp_click',{value:wa.classList.contains('wa')?'floating':'footer'});
+ var heart=e.target.closest('[data-interest]');
+ if(heart){toggleInterest(+heart.dataset.interest,heart);return;}
+ var shr=e.target.closest('[data-share]');
+ if(shr){shareMovie(+shr.dataset.share,shr,'card');return;}
  var lt=e.target.closest('[data-langtoggle]');
  if(lt){toggleLang(+lt.dataset.langtoggle);return;}
  var o0=e.target.closest('[data-open]');
@@ -1073,6 +1220,7 @@ document.addEventListener('click',function(e){
    if(card)p=card;
  }
  if(p){
+   trackMovie('poster_click',+(p.dataset.poster!==undefined?p.dataset.poster:p.dataset.i));
    paused=false;paintControls();
    document.body.classList.remove('mini-dismissed');
    show(+(p.dataset.poster!==undefined?p.dataset.poster:p.dataset.i));
@@ -1084,7 +1232,9 @@ document.addEventListener('click',function(e){
    return;
  }
  var b=e.target.closest('[data-book]');
- if(b){var parts=b.dataset.book.split(':');openBooking(+parts[0],+parts[1]);return;}
+ if(b){var parts=b.dataset.book.split(':');
+  trackShow(b.classList.contains('chip')?'showtime_click':'booking_click',+parts[0],+parts[1]);
+  openBooking(+parts[0],+parts[1]);return;}
 });
 
 grid.addEventListener('click',function(e){
