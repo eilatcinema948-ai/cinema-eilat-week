@@ -68,13 +68,12 @@ html.a11y-stop .loadbar{display:none}
 
 /* ===== FILTERS ===== */
 .filters{position:sticky;top:64px;z-index:40;background:rgba(24,5,8,.95);backdrop-filter:blur(10px);display:flex;gap:6px;flex-wrap:wrap;padding:12px 12px;border-bottom:1px solid #3d1219}
-.filters button{flex:1 1 0;min-width:0;white-space:nowrap;border:1px solid #5a2430;background:#2a0a10;color:#fff;border-radius:999px;padding:10px 4px;font-weight:700;font-size:13.5px;min-height:46px;transition:background .2s ease,transform .15s ease}
+.filters button{flex:1 1 0;min-width:0;white-space:nowrap;border:1px solid #5a2430;background:#2a0a10;color:#fff;border-radius:999px;padding:12px 6px;font-weight:800;font-size:15px;min-height:52px;transition:background .2s ease,transform .15s ease}
 .filters button:active{transform:scale(.96)}
 .filters button.on{background:#E31E24;border-color:#E31E24}
 .frow{display:flex;gap:6px;flex:1 1 100%;min-width:0}
-.frow-types button.on{background:#FBB61B;border-color:#FBB61B;color:#180508}
 
-/* ===== SMART SECTIONS: starting soon + saved hearts ===== */
+/* ===== SMART SECTIONS: starting soon + saved (flag) ===== */
 .smart{padding:20px 16px 6px}
 .smart[hidden]{display:none}
 .smart-head{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px}
@@ -84,8 +83,8 @@ html.a11y-stop .loadbar{display:none}
 .soon-item{display:flex;gap:12px;min-width:0;padding:12px;background:linear-gradient(160deg,#2c0a11,#20060b);border:1px solid #3d1219;border-radius:16px}
 .soon-item.active{border-color:#FBB61B}
 .soon-item .posterbtn{width:auto;flex:0 0 auto}
-.soon-item .posterbtn img{width:64px;height:96px;border-radius:9px}
-.soon-item .posterbtn::after{width:24px;height:24px;bottom:5px;inset-inline-start:5px;font-size:9px}
+.soon-item .posterbtn img{width:84px;height:126px;border-radius:10px}
+.soon-item .posterbtn::after{width:34px;height:34px;bottom:7px;inset-inline-start:7px;font-size:12px}
 .soon-info{flex:1;min-width:0;display:flex;flex-direction:column}
 .soon-rel{color:#FBB61B;font-family:Rubik,Heebo,sans-serif;font-weight:900;font-size:19px;line-height:1.25}
 .soon-title{background:none;border:0;color:#fff;font-family:Rubik,Heebo,sans-serif;font-weight:800;font-size:16.5px;text-align:right;padding:2px 0;min-height:40px;cursor:pointer;line-height:1.25}
@@ -93,25 +92,11 @@ html.a11y-stop .loadbar{display:none}
 .soon-meta{color:#ffd9dc;font-size:14px;line-height:1.45}
 .vippill{display:inline-block;background:#FBB61B;color:#180508;border-radius:999px;padding:1px 9px;font-weight:900;font-size:12px;margin-inline-start:6px;vertical-align:1px}
 .soon-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
-.soon-acts button{min-height:48px;border-radius:999px;border:1px solid #5a2430;background:rgba(72,26,34,.55);color:#fff;font-weight:800;font-size:14px;padding:9px 15px;transition:background .2s ease,transform .15s ease}
+.soon-acts button{min-height:52px;border-radius:999px;border:1px solid #5a2430;background:rgba(72,26,34,.55);color:#fff;font-weight:800;font-size:14px;padding:9px 15px;transition:background .2s ease,transform .15s ease}
 .soon-acts button:active{transform:scale(.96)}
 .soon-acts .book{background:#E31E24;border-color:#E31E24;flex:1 1 110px;white-space:nowrap}
 .soon-acts .book:hover{background:#f4262e}
-.soon-acts .heart{width:48px;padding:0;font-size:19px;flex:0 0 auto}
-.soon-acts .heart.on{background:#E31E24;border-color:#E31E24}
 .resetbtn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;margin-top:14px;padding:11px 26px;border-radius:999px;border:0;background:#E31E24;color:#fff;font-weight:800;font-size:15.5px}
-/* "למי באתם?" — one quiet chip row, tap again to cancel */
-.audience{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 16px 2px}
-.audience-label{font-family:Rubik,Heebo,sans-serif;font-weight:800;font-size:15.5px;color:#ffd9dc}
-.audience-chips{display:flex;gap:6px;flex-wrap:wrap}
-.audience-chips button{min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid #5a2430;background:rgba(42,10,16,.7);color:#fff;font-weight:700;font-size:14px;transition:background .2s ease,transform .15s ease}
-.audience-chips button:active{transform:scale(.96)}
-.audience-chips button.on{background:#FBB61B;border-color:#FBB61B;color:#180508}
-.audience-note{margin:10px 16px 0;padding:10px 14px;border:1px solid rgba(251,182,27,.5);border-radius:12px;color:#ffd9dc;font-size:14.5px;line-height:1.5;background:rgba(251,182,27,.08)}
-.audience-note b{color:#FBB61B}
-.audience-note[hidden]{display:none}
-.fitpill{display:inline-block;border:1px solid rgba(251,182,27,.7);color:#FBB61B;border-radius:999px;padding:1px 9px;font-weight:800;font-size:11.5px;margin:2px 0 4px}
-.card.fit{border-color:rgba(251,182,27,.55)}
 /* quiet one-time suggestion, clear of the player and the a11y button */
 .suggest{position:fixed;z-index:65;right:12px;bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:min(92vw,430px);padding:12px 18px;border-radius:999px;border:1px solid rgba(251,182,27,.65);background:rgba(20,4,7,.94);color:#ffd9dc;font-size:14.5px;box-shadow:0 10px 28px rgba(0,0,0,.55)}
 .suggest b{color:#FBB61B}
@@ -129,17 +114,16 @@ html.a11y-stop .loadbar{display:none}
 .card.active{border-color:#FBB61B;background:linear-gradient(160deg,rgba(251,182,27,.14),#20060b)}
 .posterwrap{position:relative;flex:0 0 auto}
 .posterbtn{position:relative;background:none;border:0;padding:0;display:block;cursor:pointer;border-radius:12px}
-.posterbtn::after{content:'▶';position:absolute;bottom:7px;inset-inline-start:7px;width:29px;height:29px;border-radius:50%;background:rgba(255,255,255,.95);color:#C8102E;display:flex;align-items:center;justify-content:center;font-size:11px;padding-inline-start:2px;box-shadow:0 3px 12px rgba(0,0,0,.5)}
+.posterbtn::after{content:'▶';position:absolute;z-index:3;bottom:8px;inset-inline-start:8px;width:40px;height:40px;border-radius:50%;background:#fff;color:#C8102E;display:flex;align-items:center;justify-content:center;font-size:15px;padding-inline-start:3px;border:2px solid rgba(24,5,8,.18);box-shadow:0 4px 14px rgba(0,0,0,.55)}
 .card{cursor:pointer}
 .hero .vid{background-color:#000;background-size:cover;background-repeat:no-repeat;background-position:center 22%}
 .hero .vid iframe{transition:opacity .45s ease}
-.posterbtn img{display:block;width:124px;height:186px;object-fit:cover;border-radius:12px;background:#2a0a10}
+.posterbtn img{display:block;width:140px;height:210px;object-fit:cover;border-radius:12px;background:#2a0a10}
 .card.active .posterbtn img{outline:3px solid #FBB61B;outline-offset:2px}
-.hoveracts{display:none}
 .card .info{flex:1;min-width:0;display:flex;flex-direction:column}
 .badge{color:#FBB61B;font-weight:800;font-size:13px}
 .card h3{margin:2px 0;font-size:20px;font-weight:800;font-family:Rubik,sans-serif;line-height:1.2}
-.titlebtn{background:none;border:0;color:inherit;font:inherit;text-align:right;padding:3px 0;min-height:36px;max-width:100%;cursor:pointer}
+.titlebtn{background:none;border:0;color:inherit;font:inherit;text-align:right;padding:6px 0;min-height:44px;max-width:100%;cursor:pointer}
 .titlebtn:hover{color:#FBB61B}
 .card .tag{color:#d8b7bb;font-size:14px}
 .card .nextline{color:#ffd9dc;font-size:14px;margin:2px 0 10px}
@@ -148,23 +132,16 @@ html.a11y-stop .loadbar{display:none}
 .chips::-webkit-scrollbar{display:none}
 .chips.scrollable:not(.at-end){-webkit-mask-image:linear-gradient(to right,transparent 0,#000 30px);mask-image:linear-gradient(to right,transparent 0,#000 30px)}
 .chips:focus-visible{outline:3px solid #FBB61B;outline-offset:2px;border-radius:12px}
-.chip{flex:0 0 94px;scroll-snap-align:start;background:#481A22;color:#fff;text-decoration:none;border-radius:14px;padding:8px 10px;text-align:center;border:1px solid transparent;min-height:58px;transition:border-color .2s ease,transform .15s ease}
+.chip{flex:0 0 104px;scroll-snap-align:start;background:#481A22;color:#fff;text-decoration:none;border-radius:14px;padding:10px;text-align:center;border:1px solid rgba(255,255,255,.14);min-height:66px;transition:border-color .2s ease,transform .15s ease}
 .chip:active{transform:scale(.97)}
 .chip:hover{border-color:#FBB61B}
-.chip .d{display:block;color:#FBB61B;font-size:11.5px;font-weight:700}
-.chip .t{display:block;font-size:19px;font-weight:800;line-height:1.25}
-.chip .h{display:block;color:#e5c4c8;font-size:12px}
-.langbtn{width:100%;margin:2px 0 10px;background:rgba(251,182,27,.14);border:1px solid rgba(251,182,27,.6);color:#FBB61B;font-weight:800;font-size:15px;padding:11px;border-radius:14px;min-height:48px;transition:background .2s ease,transform .15s ease}
+.chip .d{display:block;color:#FBB61B;font-size:12.5px;font-weight:800}
+.chip .t{display:block;font-size:21px;font-weight:900;line-height:1.25}
+.chip .h{display:block;color:#f0d4d8;font-size:12.5px;font-weight:700}
+.langbtn{width:100%;margin:2px 0 10px;background:rgba(251,182,27,.14);border:1px solid rgba(251,182,27,.6);color:#FBB61B;font-weight:800;font-size:15.5px;padding:12px;border-radius:14px;min-height:52px;transition:background .2s ease,transform .15s ease}
 .langbtn:hover{background:rgba(251,182,27,.28)}
 .langbtn:active{transform:scale(.97)}
-.hoveracts .langbtn{margin:0;background:rgba(10,2,4,.65);backdrop-filter:blur(4px)}
 .details-actions .langbtn{flex:1;margin:0;border-radius:999px;min-height:54px;font-size:16px}
-.engage{display:flex;gap:8px;margin:2px 0 10px}
-.engage button{border-radius:999px;border:1px solid #5a2430;background:rgba(72,26,34,.55);color:#ffd9dc;font-weight:700;font-size:13.5px;padding:8px 14px;min-height:44px;transition:background .2s ease,border-color .2s ease,transform .15s ease}
-.engage button:active{transform:scale(.96)}
-.engage .heart{flex:1}
-.engage .heart.on{background:#E31E24;border-color:#E31E24;color:#fff}
-.engage .cardshare{flex:0 0 auto}
 .empty{text-align:center;color:#d8b7bb;padding:40px 16px;font-size:17px}
 
 /* ===== PROMO + FOOTER ===== */
@@ -217,10 +194,7 @@ footer a{color:#fff}
  .filters{padding-inline:24px;gap:8px 18px;flex-wrap:wrap}
  .filters button{flex:0 0 auto;padding:10px 18px;font-size:15px;min-height:48px}
  .frow{flex:0 1 auto;gap:8px}
- .frow-types{margin-inline-start:auto}
  .smart{padding-inline:24px}
- .audience{padding-inline:24px}
- .audience-note{margin-inline:24px}
  .smart-list{grid-template-columns:repeat(2,minmax(0,1fr))}
  footer{grid-template-columns:1fr 1fr 1fr;padding-bottom:96px}
  .updated{grid-column:1/-1}
@@ -244,8 +218,6 @@ footer a{color:#fff}
  .soundbtn{top:auto;bottom:118px;left:98px}
  .filters{top:80px;padding:14px 48px}
  .smart{padding:24px 48px 6px}
- .audience{padding:18px 48px 2px}
- .audience-note{margin-inline:48px}
  .smart-head h2{font-size:26px}
  .smart-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
  .grid{padding-bottom:20px}
@@ -259,7 +231,7 @@ footer a{color:#fff}
  .rownave button[hidden]{display:none}
  .row{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scroll-snap-type:x proximity;padding:38px 48px 42px;margin:-16px 0 -18px;scrollbar-width:none}
  .row::-webkit-scrollbar{display:none}
- .card{flex:0 0 212px;flex-direction:column;gap:0;padding:0;background:#22070c;border-radius:14px;scroll-snap-align:start;position:relative;transition:transform .38s cubic-bezier(.21,.61,.35,1),box-shadow .38s ease,border-color .25s ease;transform-origin:center center}
+ .card{flex:0 0 212px;flex-direction:column;gap:0;padding:0;background:#22070c;border-radius:14px;scroll-snap-align:start;position:relative;transition:box-shadow .25s ease,border-color .25s ease}
  .posterwrap{width:100%}
  .posterbtn{width:100%}
  .posterbtn img{width:100%;height:318px;border-radius:14px 14px 0 0}
@@ -269,28 +241,12 @@ footer a{color:#fff}
  .card .tag{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
  .card .nextline{font-size:13.5px;line-height:1.45;margin:0}
  .card .chips,.card .info .langbtn{display:none}
- .engage{margin:8px 0 0}
- .engage button{font-size:12.5px;padding:6px 10px;min-height:44px}
- .hoveracts{display:flex;flex-direction:column;gap:9px;position:absolute;inset:0;z-index:2;padding:14px;justify-content:flex-end;background:linear-gradient(to top,rgba(12,2,5,.96) 8%,rgba(12,2,5,.55) 48%,transparent 78%);border-radius:14px 14px 0 0;opacity:0;pointer-events:none;transition:opacity .3s ease}
- .hoveracts .ha-title{font-family:Rubik,sans-serif;font-weight:800;font-size:18px;line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.8)}
- .hoveracts .ha-meta{color:#ffd9dc;font-size:13.5px}
- .hoveracts .ha-meta b{color:#FBB61B}
- .hoveracts .ha-chips{display:flex;flex-wrap:wrap;gap:6px}
- .hoveracts .chip{flex:0 0 auto;min-width:0;min-height:44px;padding:5px 10px;border-radius:10px;background:rgba(72,26,34,.92)}
- .hoveracts .chip .t{font-size:15.5px}
- .hoveracts .chip .h{display:none}
- .hoveracts .ha-btns{display:flex;gap:8px}
- .hoveracts .ha-btns button{flex:1;border-radius:999px;font-weight:800;font-size:14.5px;min-height:46px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;transition:background .2s ease}
- .hoveracts .ha-btns button:hover{background:rgba(255,255,255,.22)}
- .hoveracts .ha-btns .ha-book{background:#E31E24;border-color:#E31E24;flex:1.4}
- .hoveracts .ha-btns .ha-book:hover{background:#f4262e}
  .promo-in{padding-inline:48px}
  footer{padding-inline:48px}
  .wa{left:24px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media(min-width:1024px) and (hover:hover){
- .card:hover,.card:focus-within{transform:scale(1.24) translateY(-10px);z-index:30;box-shadow:0 26px 60px rgba(0,0,0,.75);border-color:rgba(251,182,27,.65)}
- .card:hover .hoveracts,.card:focus-within .hoveracts{opacity:1;pointer-events:auto}
+ .card:hover,.card:focus-within{border-color:rgba(251,182,27,.65);box-shadow:0 14px 34px rgba(0,0,0,.5)}
 }
 
 /* ===== FLOATING MINI TRAILER: follows the scroll, phone + desktop =====
@@ -371,11 +327,7 @@ body.mini.mini-dismissed .mini-restore:active{transform:scale(.96)}
     scrolls away so the sticky area stays short on phones */
  .filters{display:contents}
  .frow-days{position:sticky;top:var(--heroH);z-index:49;background:rgba(24,5,8,.95);backdrop-filter:blur(10px);padding:7px 10px;gap:5px;border-bottom:1px solid #3d1219;scroll-margin-top:var(--heroH)}
- .frow-types{padding:10px 10px 0;gap:5px}
  .filters button{min-height:48px;font-size:11.5px;padding:7px 1px}
- .frow-types button{font-size:14px}
- .audience{padding:12px 12px 0}
- .audience-note{margin-inline:12px}
  .smart{padding:16px 12px 2px}
  .smart-head h2{font-size:19px}
  .soon-rel{font-size:17.5px}
@@ -457,7 +409,6 @@ body.modal-open{overflow:hidden}
 @media(min-width:1024px) and (hover:none){
  .card .chips{display:flex;gap:7px;margin-top:10px}
  .card .info .langbtn{display:block;margin-top:10px}
- .hoveracts{display:none}
  .card .info{min-height:0}
  .card h3{white-space:normal}
  .card .tag,.card .nextline{white-space:normal}
@@ -472,19 +423,14 @@ html.a11y-contrast .card .tag,html.a11y-contrast .card .nextline,html.a11y-contr
 html.a11y-contrast .filters,html.a11y-contrast .frow-days{background:#000;border-color:#fff}
 html.a11y-contrast .filters button{background:#000;border-color:#fff;color:#fff}
 html.a11y-contrast .filters button.on{background:#E31E24;border-color:#fff}
-html.a11y-contrast .frow-types button.on{background:#FFD34D;border-color:#fff;color:#000}
 html.a11y-contrast .soon-item{background:#000;border-color:#fff}
 html.a11y-contrast .soon-meta,html.a11y-contrast .smart-head p{color:#fff}
 html.a11y-contrast .soon-rel{color:#FFD34D}
 html.a11y-contrast .soon-acts button{background:#000;border:2px solid #fff;color:#fff}
-html.a11y-contrast .soon-acts .book,html.a11y-contrast .soon-acts .heart.on{background:#E31E24}
-html.a11y-contrast .audience-chips button{background:#000;border:2px solid #fff;color:#fff}
-html.a11y-contrast .audience-chips button.on{background:#FFD34D;color:#000}
-html.a11y-contrast .audience-note{background:#000;border:2px solid #FFD34D;color:#fff}
-html.a11y-contrast .audience-label{color:#fff}
+html.a11y-contrast .soon-acts .book{background:#E31E24}
+html.a11y-contrast .iconbtn{background:#000;border:2px solid #fff;color:#fff}
+html.a11y-contrast .iconbtn.flag.on{background:#FFD34D;color:#000}
 html.a11y-contrast .langbtn{background:#000;border:2px solid #FFD34D;color:#FFD34D}
-html.a11y-contrast .engage button{background:#000;border:2px solid #fff;color:#fff}
-html.a11y-contrast .engage .heart.on{background:#E31E24;border-color:#fff}
 html.a11y-links a,html.a11y-links .chip{text-decoration:underline;text-underline-offset:3px}
 html.a11y-links a{outline:2px solid #FBB61B;outline-offset:2px}
 html.a11y-stop *,html.a11y-stop *::before,html.a11y-stop *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -494,10 +440,68 @@ html.a11y-stop{scroll-behavior:auto}
  body.mini .hero .vid,body.mini .mini-title,body.mini .mini-close,body.mini .pausebtn,body.mini .soundbtn,body.mini.mini-dismissed .mini-restore{animation:none}
  html{scroll-behavior:auto}
  .row{scroll-behavior:auto}
- .card,.hoveracts,.hero-content,.btn{transition:none}
  .card:hover{transform:none}
  .loadbar{display:none}
 }
+
+/* ===== PRECISION PASS: big poster, small focused icons, clear tap targets =====
+   Flag + share sit small at the top side of each card; the play button is
+   plainly visible whenever the trailer is not playing, and shrinks to a
+   small pause in the corner while it plays. No hover scale game. */
+.card{position:relative}
+.cardacts{position:absolute;top:10px;inset-inline-end:10px;z-index:5;display:flex;gap:6px}
+.iconbtn{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.38);background:rgba(20,4,7,.78);color:#fff;display:inline-flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:background .2s ease,transform .15s ease}
+.iconbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn:hover{background:rgba(72,26,34,.95)}
+.iconbtn:active{transform:scale(.94)}
+.iconbtn.flag.on{background:#FBB61B;border-color:#FBB61B;color:#180508}
+.iconbtn.flag.on svg{fill:currentColor}
+.soon-item{position:relative}
+.soon-item .posterbtn{align-self:flex-start}
+.soon-rel,.soon-title{padding-inline-end:96px}
+.saved-flag{color:#FBB61B}
+.sharebtn.icononly{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.sharebtn.icononly svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* title area clears the flag/share icons on stacked cards */
+.card .badge,.card h3{padding-inline-end:96px}
+/* paused trailer: one clear play button in the middle of the picture */
+.pausebtn.paused{top:50%;bottom:auto;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;min-height:64px;font-size:22px;padding-inline-start:4px;background:#fff;color:#C8102E;border:2px solid rgba(24,5,8,.2);box-shadow:0 8px 28px rgba(0,0,0,.6)}
+@media(max-width:759px){
+ .posterbtn img{width:128px;height:192px}
+ .card{gap:12px;padding:14px}
+ .card h3{font-size:19px}
+ .card .tag{font-size:14px}
+ .badge{font-size:12.5px}
+ .langbtn{min-height:52px;font-size:15px}
+ .chip{flex-basis:102px;min-height:66px;padding:9px 6px}
+ .chip .t{font-size:20px}
+ .filters button{min-height:52px;font-size:14.5px;padding:10px 2px}
+ .frow-days{padding:10px;gap:6px}
+ .soon-item .posterbtn img{width:76px;height:114px}
+ .soon-acts .book{font-size:15.5px}
+ .soon-rel{font-size:16.5px}
+ .soon-title{font-size:16.5px}
+ .pausebtn.paused{top:calc(46px + var(--vidH)/2);bottom:auto;left:50%;width:60px;height:60px;min-height:60px}
+ body.mini .pausebtn.paused{position:absolute;top:calc(46px + var(--vidH)/2);bottom:auto;left:50%;width:60px;height:60px;min-height:60px;transform:translate(-50%,-50%)}
+}
+@media(min-width:1024px){
+ .pausebtn.paused{top:50%;bottom:auto;left:50%}
+ /* desktop: wider calm cards, times always visible, nothing depends on hover */
+ .row{padding:18px 48px 26px;margin:0}
+ .card{flex:0 0 268px}
+ .posterbtn img{width:100%;height:368px}
+ .card .info{padding:14px 16px 16px;min-height:0}
+ .card .badge,.card h3{padding-inline-end:0}
+ .card h3{font-size:19px;white-space:normal}
+ .card .titlebtn{white-space:normal}
+ .card .tag,.card .nextline{white-space:normal;font-size:14.5px}
+ .card .chips{display:flex;margin-top:4px}
+ .card .info .langbtn{display:block}
+}
+/* docked mini player: pause/play stays a small corner button */
+body.mini .pausebtn.paused{top:auto;bottom:calc(var(--mini-bottom) + 8px);left:calc(var(--mini-left) + 8px);transform:none;width:38px;height:38px;min-height:38px;font-size:13px;padding-inline-start:2px}
+@media(min-width:1024px){body.mini .pausebtn.paused{bottom:calc(var(--mini-bottom) + 10px);left:calc(var(--mini-left) + 10px)}}
+@media(max-width:759px){body.mini .pausebtn.paused{top:calc(46px + var(--vidH)/2);bottom:auto;left:50%;width:60px;height:60px;min-height:60px;transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
@@ -508,7 +512,7 @@ html.a11y-stop{scroll-behavior:auto}
   <div class="shade"></div>
   <div class="topbar">
     <img src="data:image/png;base64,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" alt="קולנוע אילת" width="96" height="52" fetchpriority="high">
-    <div><h1>מה רץ השבוע בקולנוע אילת</h1><div class="dates">27 בדצמבר – 30 בדצמבר</div></div>
+    <div><h1>מה רץ השבוע בקולנוע אילת</h1><div class="dates" id="datesRange">27 בדצמבר – 30 בדצמבר</div></div>
     <nav class="navlinks" aria-label="ניווט">
       <a href="#dayFilters">הסרטים</a>
       <a href="#promo">פופקורן ב-10 ₪</a>
@@ -525,15 +529,9 @@ html.a11y-stop{scroll-behavior:auto}
 <button class="mini-restore" id="miniRestore" aria-label="החזרת הטריילר הצף">▶ הטריילר</button>
 <div class="suggest" id="suggest" role="status" hidden></div>
 
-<nav class="filters" id="filters" aria-label="סינון סרטים">
+<nav class="filters" id="filters" aria-label="סינון לפי יום">
   <div class="frow frow-days" id="dayFilters" role="group" aria-label="סינון לפי יום"></div>
-  <div class="frow frow-types" id="typeFilters" role="group" aria-label="סינון לפי שפה ואולם"></div>
 </nav>
-<div class="audience">
-  <span class="audience-label" id="audienceLabel">למי באתם?</span>
-  <div class="audience-chips" id="audienceChips" role="group" aria-labelledby="audienceLabel"></div>
-</div>
-<p class="audience-note" id="audienceNote" hidden></p>
 <section class="smart" id="soonSec" aria-labelledby="soonTitle" hidden></section>
 <section class="smart" id="savedSec" aria-labelledby="savedTitle" hidden></section>
 <main class="grid" id="grid"></main>
@@ -565,7 +563,7 @@ html.a11y-stop{scroll-behavior:auto}
   <div class="modal-box details-box">
     <div class="modal-head">
       <div class="grow"><div class="badge" id="mBadge"></div><h3 id="mTitle"></h3><div class="tag" id="mTag"></div></div>
-      <button class="sharebtn" id="mShare" aria-label="שיתוף הסרט והשעות">שיתוף</button>
+      <button class="sharebtn icononly" id="mShare" aria-label="שיתוף הסרט והשעות" title="שיתוף"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.2 10.8 15.3 6.7M8.2 13.2l7.1 4.1"/></svg></button>
       <button class="x" id="modalX" aria-label="סגירה">×</button>
     </div>
     <div class="yt" id="mYt"></div>
@@ -624,7 +622,7 @@ html.a11y-stop{scroll-behavior:auto}
       <li>ייתכן שחלקים מסוימים באתר טרם הונגשו במלואם. אנו ממשיכים לשפר את הנגישות, והצהרה זו אינה התחייבות לעמידה מלאה בכל דרישות התקן.</li>
     </ul>
     <h4>פרטיות ומדידה אנונימית</h4>
-    <p>לשיפור השירות נאספים באתר נתוני שימוש אנונימיים בלבד — למשל אילו סרטים וטריילרים נצפו ואילו שעות הקרנה נלחצו — בלי שם, טלפון או כל מידע אישי מזהה. סרטים שסימנתם ב״בא לי לראות״ נשמרים במכשיר שלכם בלבד, כדי להופיע בראש הדף בביקור הבא.</p>
+    <p>לשיפור השירות נאספים באתר נתוני שימוש אנונימיים בלבד — למשל אילו סרטים וטריילרים נצפו ואילו שעות הקרנה נלחצו — בלי שם, טלפון או כל מידע אישי מזהה. סרטים ששמרתם בדגל נשמרים במכשיר שלכם בלבד, כדי להופיע בראש הדף בביקור הבא.</p>
     <h4>פנייה בנושא נגישות</h4>
     <p>נתקלתם בבעיית נגישות או שיש לכם הצעה לשיפור? פנו לרכז הנגישות דרך קופת הקולנוע בטלפון <a class="phone" href="tel:089313592">08-931-3592</a> (א׳–ה׳ 15:30–21:00 · שבת 11:00–21:00), ונשתדל לטפל בפנייה בהקדם.</p>
     <p class="updated">ההצהרה עודכנה בדצמבר 2026.</p>
@@ -644,20 +642,28 @@ function weekdayOf(d){var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2],12)
 function dayName(d){
  var now=new Date(),today=dateStr(now);
  var tom=new Date(now);tom.setDate(tom.getDate()+1);
- var yes=new Date(now);yes.setDate(yes.getDate()-1);
  if(d===today)return 'היום';
  if(d===dateStr(tom))return 'מחר';
- if(d===dateStr(yes))return 'אתמול';
  return WEEKDAY[weekdayOf(d)];
 }
+/* only what is still ahead: הכל + today onward, and a day whose
+   screenings have all passed does not appear at all */
+function isFutureShow(s){return showDT(s)>new Date();}
 var ALL_DATES=[];
-MOVIES.forEach(function(m){m.shows.forEach(function(s){if(ALL_DATES.indexOf(s.date)<0)ALL_DATES.push(s.date);});});
+MOVIES.forEach(function(m){m.shows.forEach(function(s){if(isFutureShow(s)&&ALL_DATES.indexOf(s.date)<0)ALL_DATES.push(s.date);});});
 ALL_DATES.sort();
 var DAYS=[['all','הכל']].concat(ALL_DATES.map(function(d){
  var p=d.split('-'),name=dayName(d);
- var short=(name==='היום'||name==='מחר'||name==='אתמול')?name:WEEKDAY_SHORT[weekdayOf(d)];
+ var short=(name==='היום'||name==='מחר')?name:WEEKDAY_SHORT[weekdayOf(d)];
  return [d,short+' '+p[2]+'.'+p[1]];
 }));
+(function(){
+ var el=document.getElementById('datesRange');if(!el)return;
+ if(!ALL_DATES.length){el.textContent='אין הקרנות קרובות כרגע';return;}
+ var MONTHS=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+ function fmt(d){var p=d.split('-');return (+p[2])+' ב'+MONTHS[+p[1]-1];}
+ el.textContent=ALL_DATES.length===1?fmt(ALL_DATES[0]):fmt(ALL_DATES[0])+' – '+fmt(ALL_DATES[ALL_DATES.length-1]);
+})();
 function hallName(h){return h===1?"VIP":h===3?"אולם 3 הגדול":"אולם 2";}
 function hallFull(h){return h===1?"אולם VIP":h===3?"אולם 3 · הגדול (580 מקומות)":"אולם 2";}
 function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
@@ -684,14 +690,11 @@ function nextEntry(m){
  });
  return best;
 }
-/* upcoming screenings first (closest first), past ones after */
+/* upcoming screenings only, closest first — past ones are not shown */
 function sortedEntries(m){
- var now=new Date();
- return m.shows.map(function(s,j){return {s:s,j:j};}).sort(function(a,b){
-  var fa=showDT(a.s)>now,fb=showDT(b.s)>now;
-  if(fa!==fb)return fa?-1:1;
-  return showDT(a.s)-showDT(b.s);
- });
+ return m.shows.map(function(s,j){return {s:s,j:j};})
+  .filter(function(e){return isFutureShow(e.s);})
+  .sort(function(a,b){return showDT(a.s)-showDT(b.s);});
 }
 function countLabel(n){return n===1?'סרט אחד':n+' סרטים';}
 function chip(s,i,j){var p=s.date.split("-");
@@ -712,14 +715,12 @@ MOVIES.forEach(function(m,i){
  });
 });
 function isDub(i){return /מדובב/.test(MOVIES[i].title);}
+function langAvailable(i){return ALT[i]!==undefined&&!!nextEntry(MOVIES[ALT[i]]);}
 function hiddenVariant(i){return ALT[i]!==undefined&&((altOn&&isDub(i))||(!altOn&&!isDub(i)));}
 function langLabel(i){return isDub(i)?'🌐 באנגלית ללא דיבוב':'🌐 חזרה למדובב בעברית';}
 function toggleLang(fromIdx){
- if(ALT[fromIdx]===undefined)return;
+ if(!langAvailable(fromIdx))return;
  altOn=!altOn;
- if(typeFilter==='dub'&&altOn)typeFilter='eng';
- else if(typeFilter==='eng'&&!altOn)typeFilter='dub';
- if(typeof paintFilterButtons==='function')paintFilterButtons();
  var target=ALT[fromIdx];
  trackMovie('language_toggle',target,{value:altOn?'english':'dubbed'});
  render();paintDots();
@@ -762,18 +763,28 @@ function trackShow(event,i,j,extra){
 }
 track('page_view',{value:window.innerWidth<=759?'mobile':(window.innerWidth<1024?'tablet':'desktop')});
 
-/* 'בא לי לראות' marks, kept locally on this device only */
+/* flag marks (שמירה לראות), kept locally on this device only */
 var interestSet={};
 try{(JSON.parse(localStorage.getItem('cinemaeilat-interest')||'[]')).forEach(function(x){interestSet[x]=true;});}catch(e){}
 function isInterested(i){return !!interestSet[MOVIES[i].slug];}
-function paintHearts(i){
+var ICO_FLAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 5h11l-2.5 3.5L17 12H6"/></svg>';
+var ICO_SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.2 10.8 15.3 6.7M8.2 13.2l7.1 4.1"/></svg>';
+function flagLabel(i,on){return (on?'הסרת ':'שמירת ')+MOVIES[i].title+(on?' מהסרטים השמורים':' לראות');}
+function flagBtnHTML(i){
+ var on=isInterested(i);
+ return '<button class="iconbtn flag'+(on?' on':'')+'" data-interest="'+i+'" aria-pressed="'+on+'" aria-label="'+esc(flagLabel(i,on))+'" title="'+(on?'שמור לראות':'שמירה לראות')+'">'+ICO_FLAG+'</button>';
+}
+function shareBtnHTML(i,extra){
+ return '<button class="iconbtn" data-share="'+i+'"'+(extra||'')+' aria-label="שיתוף הסרט '+esc(MOVIES[i].title)+' והשעות" title="שיתוף">'+ICO_SHARE+'</button>';
+}
+function paintFlags(i){
  var on=isInterested(i);
  document.querySelectorAll('[data-interest="'+i+'"]').forEach(function(b){
   b.classList.toggle('on',on);
   b.setAttribute('aria-pressed',on);
-  if(b.classList.contains('heart')&&b.closest('.engage'))
-   b.innerHTML='<span aria-hidden="true">'+(on?'♥':'♡')+'</span> בא לי לראות';
-  else b.innerHTML='<span aria-hidden="true">'+(on?'♥':'♡')+'</span>';
+  b.setAttribute('aria-label',flagLabel(i,on));
+  b.title=on?'שמור לראות':'שמירה לראות';
+  b.innerHTML=ICO_FLAG;
  });
 }
 function toggleInterest(i,btn){
@@ -781,9 +792,9 @@ function toggleInterest(i,btn){
  var inSmart=btn&&btn.closest?btn.closest('.smart'):null;
  if(on)interestSet[MOVIES[i].slug]=true;else delete interestSet[MOVIES[i].slug];
  try{localStorage.setItem('cinemaeilat-interest',JSON.stringify(Object.keys(interestSet)));}catch(e){}
- paintHearts(i);
+ paintFlags(i);
  renderSmart();
- paintHearts(i);
+ paintFlags(i);
  if(inSmart){
   var nb=document.querySelector('.smart [data-interest="'+i+'"]')
    ||document.getElementById('soonTitle')||document.getElementById('savedTitle');
@@ -876,148 +887,52 @@ setInterval(function(){
 },1000);
 
 /* cards + filter */
-var grid=document.getElementById('grid'),filter='all',typeFilter='all';
+var grid=document.getElementById('grid'),filter='all';
 var soonSec=document.getElementById('soonSec'),savedSec=document.getElementById('savedSec');
-var TYPES=[['all','הכל'],['dub','מדובב'],['eng','אנגלית'],['vip','VIP']];
-function matchesType(m){
- if(typeFilter==='dub')return /מדובב/.test(m.title+' '+(m.tag||''));
- if(typeFilter==='eng')return /אנגלית/.test(m.title);
- if(typeFilter==='vip')return m.shows.some(function(s){return s.hall===1&&(filter==='all'||s.date===filter);});
- return true;
-}
-function typeHeading(){
- return typeFilter==='dub'?'מדובב בעברית':typeFilter==='eng'?'באנגלית ללא דיבוב':typeFilter==='vip'?'אולם VIP':'';
-}
-/* "למי באתם?" — reorders and highlights, never hides. Scores come only
-   from what the listing itself says: badge, tag, hall and showtimes. */
-var audience=null,fitSet={};
-var AUDIENCES=[['family','משפחה'],['couple','זוג'],['friends','חברים'],['seniors','אזרחים ותיקים']];
-function audienceLabel(a){
- return a==='family'?'למשפחה':a==='couple'?'לזוג':a==='friends'?'לחברים':'לאזרחים ותיקים';
-}
-function audienceScore(m,i){
- if(!audience)return 0;
- var now=new Date();
- var shows=m.shows.filter(function(s){return showDT(s)>now;});
- if(!shows.length)return 0;
- var hours=shows.map(function(s){var p=s.time.split(':');return +p[0]+(+p[1])/60;});
- var evening=hours.some(function(h){return h>=18;});
- var afternoon=hours.some(function(h){return h<=18;});
- var daytime=hours.some(function(h){return h<=16.5;});
- var lateOnly=hours.every(function(h){return h>=21.5;});
- var vip=shows.some(function(s){return s.hall===1;});
- var big=shows.some(function(s){return s.hall===3;});
- var tuesday=shows.some(function(s){return weekdayOf(s.date)===2;});
- var dubbed=/מדובב/.test(m.title+' '+(m.tag||''));
- var kids=m.badge==='לילדים ומדובבים';
- var tag=m.tag||'',score=0;
- if(audience==='family'){
-  if(dubbed)score+=50;
-  if(kids)score+=40;
-  if(/לכל הגילאים/.test(tag))score+=30;
-  if(afternoon)score+=15;
-  if(m.badge==='בכורה')score+=5;
-  if(lateOnly)score-=30;
- }else if(audience==='couple'){
-  if(/דרמה/.test(tag))score+=35;
-  if(/קומית/.test(tag))score+=20;
-  if(evening)score+=25;
-  if(vip)score+=15;
-  if(dubbed)score-=45;
-  if(kids)score-=45;
- }else if(audience==='friends'){
-  if(/פעולה|הרפתקאות/.test(tag))score+=35;
-  if(m.badge)score+=20;
-  if(big)score+=15;
-  if(evening)score+=20;
-  if(dubbed)score-=25;
- }else if(audience==='seniors'){
-  if(tuesday)score+=40;
-  if(daytime)score+=30;
-  if(/ישראלי/.test(tag))score+=25;
-  if(/דרמה|קומית/.test(tag))score+=15;
-  if(dubbed)score-=10;
-  if(lateOnly)score-=25;
- }
- return score;
-}
-/* שלישי בשלייקס runs on Tuesdays in December 2026 (10 ₪ for seniors);
-   surface it only when such a Tuesday is still ahead in this listing */
-function seniorsTuesday(){
- var now=new Date(),found=null;
- MOVIES.forEach(function(m){m.shows.forEach(function(s){
-  if(found||showDT(s)<=now)return;
-  var p=s.date.split('-');
-  if(+p[0]===2026&&+p[1]===12&&weekdayOf(s.date)===2)found=s.date;
- });});
- return found;
-}
 function cardHTML(m,i,entries){
- var fut=entries.filter(function(e){return showDT(e.s)>new Date();});
- var first=fut.length?fut[0].s:null,rel=first?relLabel(first):'';
+ var first=entries.length?entries[0].s:null,rel=first?relLabel(first):'';
  var nextText=first?('הקרנה קרובה: <b>'+dayName(first.date)+' '+first.time+'</b>'+(rel?' · '+rel:'')+' · '+hallName(first.hall))
-  :(filter!=='all'?'ההקרנות ביום הזה עברו':'ההקרנות עברו');
- return '<article class="card'+(i===cur?' active':'')+(fitSet[i]?' fit':'')+'" data-i="'+i+'">'
+  :'אין הקרנות קרובות';
+ return '<article class="card'+(i===cur?' active':'')+'" data-i="'+i+'">'
+  +'<div class="cardacts">'+flagBtnHTML(i)+shareBtnHTML(i)+'</div>'
   +'<div class="posterwrap">'
-  +'<button class="posterbtn" data-poster="'+i+'" aria-label="הצגת הטריילר של '+esc(m.title)+' בנגן הטריילרים"><img src="'+m.poster+'" alt="פוסטר הסרט '+esc(m.title)+'" loading="lazy" decoding="async" width="202" height="300"></button>'
-  +'<div class="hoveracts">'
-  +(m.badge?'<div class="badge">'+m.badge+'</div>':'')
-  +'<button class="ha-title titlebtn" data-open="'+i+'" aria-label="פרטי הסרט '+esc(m.title)+'">'+esc(m.title)+'</button>'
-  +(m.tag?'<div class="ha-meta">'+esc(m.tag)+'</div>':'')
-  +'<div class="ha-meta">'+nextText+'</div>'
-  +'<div class="ha-chips">'+entries.slice(0,3).map(function(e){return chip(e.s,i,e.j);}).join('')+'</div>'
-  +(fut.length?'<div class="ha-btns"><button class="ha-book" data-book="'+i+':'+fut[0].j+'">🎟 כרטיסים</button></div>':'')
-  +(ALT[i]!==undefined?'<button class="langbtn" data-langtoggle="'+i+'">'+langLabel(i)+'</button>':'')
-  +'</div></div>'
+  +'<button class="posterbtn" data-poster="'+i+'" aria-label="הצגת הטריילר של '+esc(m.title)+' בנגן הטריילרים"><img src="'+m.poster+'" alt="פוסטר הסרט '+esc(m.title)+'" loading="lazy" decoding="async" width="268" height="400"></button>'
+  +'</div>'
   +'<div class="info">'
   +(m.badge?'<div class="badge">'+m.badge+'</div>':'')
-  +(fitSet[i]?'<div><span class="fitpill">מתאים '+audienceLabel(audience)+'</span></div>':'')
   +'<h3><button class="titlebtn" data-open="'+i+'" aria-label="פרטי הסרט '+esc(m.title)+'">'+esc(m.title)+'</button></h3>'
   +(m.tag?'<div class="tag">'+esc(m.tag)+'</div>':'')
   +'<div class="nextline">'+nextText+'</div>'
-  +'<div class="engage"><button class="heart'+(isInterested(i)?' on':'')+'" data-interest="'+i+'" aria-pressed="'+isInterested(i)+'" aria-label="בא לי לראות: '+esc(m.title)+'"><span aria-hidden="true">'+(isInterested(i)?'♥':'♡')+'</span> בא לי לראות</button>'
-  +'<button class="cardshare" data-share="'+i+'" aria-label="שיתוף הסרט '+esc(m.title)+' והשעות">שיתוף</button></div>'
-  +(ALT[i]!==undefined?'<button class="langbtn" data-langtoggle="'+i+'">'+langLabel(i)+'</button>':'')
+  +(langAvailable(i)?'<button class="langbtn" data-langtoggle="'+i+'">'+langLabel(i)+'</button>':'')
   +'<div class="chips" tabindex="0" role="group" aria-label="שעות הקרנה של '+esc(m.title)+', גללו הצידה לשעות נוספות">'+entries.map(function(e){return chip(e.s,i,e.j);}).join('')+'</div>'
   +'</div></article>';
 }
 function render(announce){
- var filtered=filter!=='all'||typeFilter!=='all';
- fitSet={};
- if(audience)MOVIES.forEach(function(m,i){if(audienceScore(m,i)>25)fitSet[i]=true;});
+ var filtered=filter!=='all';
  var groups;
  if(!filtered){
-  groups=[];
-  if(audience)groups.push({t:'מתאים '+audienceLabel(audience)+' · מתחילים כאן',limit:6,
-   test:function(m,i){return !!fitSet[i];}});
-  groups=groups.concat([
+  groups=[
    {t:'הבכורות של השבוע',test:function(m){return m.badge==='בכורה';}},
    {t:'חדש בקולנוע',test:function(m){return m.badge==='חדש בקולנוע';}},
    {t:'לכל המשפחה',test:function(m){return /מדובב/.test(m.title+' '+(m.tag||''))||m.badge==='לילדים ומדובבים'||(/אנגלית/.test(m.title)&&MOVIES.some(function(n){return baseTitle(n.title)===baseTitle(m.title)&&/מדובב/.test(n.title);}));}},
    {t:'עוד סרטים השבוע',test:function(){return true;}}
-  ]);
+  ];
  }else{
-  var parts=[];
-  if(typeFilter!=='all')parts.push(typeHeading());
-  if(filter!=='all')parts.push(DAYS.filter(function(d){return d[0]===filter;})[0][1]);
-  groups=[{t:parts.join(' · '),test:function(){return true;}}];
+  var day=DAYS.filter(function(d){return d[0]===filter;})[0];
+  groups=[{t:day?day[1]:'',test:function(){return true;}}];
  }
  var html='',seen={},total=0;
  groups.forEach(function(g,gi){
   var cardList=[];
   MOVIES.forEach(function(m,i){
    if(seen[i]||hiddenVariant(i))return;
-   if(!g.test(m,i)||!matchesType(m))return;
+   if(!g.test(m,i))return;
    var entries=sortedEntries(m).filter(function(e){
-    return (filter==='all'||e.s.date===filter)&&(typeFilter!=='vip'||e.s.hall===1);
+    return filter==='all'||e.s.date===filter;
    });
    if(!entries.length)return;
-   var ne=nextEntry(m);
-   cardList.push({i:i,html:cardHTML(m,i,entries),score:audienceScore(m,i),
-    next:ne?showDT(ne.s).getTime():Infinity});
+   cardList.push({i:i,html:cardHTML(m,i,entries)});
   });
-  if(audience)cardList.sort(function(a,b){return b.score-a.score||a.next-b.next;});
-  if(g.limit&&cardList.length>g.limit)cardList=cardList.slice(0,g.limit);
   cardList.forEach(function(c){seen[c.i]=true;total++;});
   var cards=cardList.map(function(c){return c.html;}).join(''),count=cardList.length;
   if(!cards)return;
@@ -1029,43 +944,44 @@ function render(announce){
    +'</div></div>'
    +'<div class="row" data-row="'+gi+'">'+cards+'</div></section>';
  });
- grid.innerHTML=html||'<div class="empty"><p>אין הקרנות שמתאימות לסינון הזה.</p>'
-  +'<button class="resetbtn" data-reset-filters>הצגת כל הסרטים</button></div>';
+ grid.innerHTML=html||('<div class="empty"><p>'+(filtered?'אין הקרנות ביום הזה.':'אין הקרנות קרובות כרגע.')+'</p>'
+  +(filtered?'<button class="resetbtn" data-reset-filters>הצגת כל הסרטים</button>':'')+'</div>');
  if(announce){
   var live=document.getElementById('live');
-  if(live)live.textContent=total?('מוצגים '+countLabel(total)+(filtered?' לפי הסינון שבחרתם':'')):'אין הקרנות שמתאימות לסינון הזה';
+  if(live)live.textContent=total?('מוצגים '+countLabel(total)+(filtered?' ביום שבחרתם':'')):(filtered?'אין הקרנות ביום הזה':'אין הקרנות קרובות כרגע');
  }
  renderSmart();
  observeCards();
  updateRowArrows();
  requestAnimationFrame(markChips);
 }
-/* ===== Smart sections: starting soon + saved hearts =====
+/* ===== Smart sections: starting soon + saved (flag) =====
    Shown only in the unfiltered view, so a chosen filter always means
    exactly what it says. Past screenings never appear in "מתחיל בקרוב". */
 function smartItemHTML(m,i,entry,source){
  var rel=entry?relLabel(entry.s):'';
- var top=entry?(rel||(dayName(entry.s.date)+' '+entry.s.time)):'ההקרנות עברו';
+ var top=entry?(rel||(dayName(entry.s.date)+' '+entry.s.time)):'אין הקרנה קרובה';
  var meta=entry?(dateLabel(entry.s.date)+' · '+entry.s.time+' · '
    +(entry.s.hall===1?'<span class="vippill">אולם VIP</span>':hallFull(entry.s.hall)))
-  :'אפשר להסיר מהשמורים בלחיצה על הלב';
+  :'';
  return '<article class="soon-item'+(i===cur?' active':'')+'" data-i="'+i+'">'
+  +'<div class="cardacts">'+flagBtnHTML(i)
+  +shareBtnHTML(i,(entry?' data-share-show="'+i+':'+entry.j+'"':'')+' data-share-source="'+source+'"')
+  +'</div>'
   +'<button class="posterbtn" data-poster="'+i+'" aria-label="הצגת הטריילר של '+esc(m.title)+' בנגן הטריילרים">'
-  +'<img src="'+m.poster+'" alt="פוסטר הסרט '+esc(m.title)+'" loading="lazy" decoding="async" width="64" height="96"></button>'
+  +'<img src="'+m.poster+'" alt="פוסטר הסרט '+esc(m.title)+'" loading="lazy" decoding="async" width="84" height="126"></button>'
   +'<div class="soon-info">'
   +'<div class="soon-rel">'+top+'</div>'
   +'<button class="soon-title" data-open="'+i+'" aria-label="פרטי הסרט '+esc(m.title)+'">'+esc(m.title)+'</button>'
   +'<div class="soon-meta">'+meta+'</div>'
   +'<div class="soon-acts">'
   +(entry?'<button class="book" data-book="'+i+':'+entry.j+'" aria-label="הזמנת כרטיסים ל'+esc(m.title)+', '+dateLabel(entry.s.date)+' בשעה '+entry.s.time+'">🎟 כרטיסים '+entry.s.time+'</button>':'')
-  +'<button class="heart'+(isInterested(i)?' on':'')+'" data-interest="'+i+'" aria-pressed="'+isInterested(i)+'" aria-label="בא לי לראות: '+esc(m.title)+'"><span aria-hidden="true">'+(isInterested(i)?'♥':'♡')+'</span></button>'
-  +'<button data-share="'+i+'"'+(entry?' data-share-show="'+i+':'+entry.j+'"':'')+' data-share-source="'+source+'" aria-label="שיתוף הסרט '+esc(m.title)+' והשעה הקרובה">שיתוף</button>'
   +(source==='saved'&&entry?'<button data-remind="'+i+':'+entry.j+'" aria-label="תזכורת ביומן ל'+esc(m.title)+', '+dateLabel(entry.s.date)+' בשעה '+entry.s.time+'">🔔 תזכירו לי</button>':'')
   +'</div></div></article>';
 }
 function renderSmart(){
  if(!soonSec||!savedSec)return;
- if(filter!=='all'||typeFilter!=='all'){soonSec.hidden=true;savedSec.hidden=true;return;}
+ if(filter!=='all'){soonSec.hidden=true;savedSec.hidden=true;return;}
  var now=new Date();
  var soon=MOVIES.map(function(m,i){return {m:m,i:i,e:nextEntry(m)};})
   .filter(function(x){return x.e&&(showDT(x.e.s)-now)<=24*3600*1000;})
@@ -1078,7 +994,7 @@ function renderSmart(){
    +'<div class="smart-list">'+soon.map(function(x){return smartItemHTML(x.m,x.i,x.e,'soon');}).join('')+'</div>';
  }else{soonSec.hidden=true;soonSec.innerHTML='';}
  var saved=MOVIES.map(function(m,i){return {m:m,i:i,e:nextEntry(m)};})
-  .filter(function(x){return isInterested(x.i);})
+  .filter(function(x){return isInterested(x.i)&&x.e;})
   .sort(function(a,b){
    if(!a.e&&!b.e)return 0;
    if(!a.e)return 1;
@@ -1087,8 +1003,8 @@ function renderSmart(){
   });
  if(saved.length){
   savedSec.hidden=false;
-  savedSec.innerHTML='<div class="smart-head"><h2 id="savedTitle" tabindex="-1"><span aria-hidden="true">♥</span> שמרתם לראות</h2>'
-   +'<p>הסרטים שסימנתם בלב · נשמרים במכשיר הזה</p></div>'
+  savedSec.innerHTML='<div class="smart-head"><h2 id="savedTitle" tabindex="-1"><span class="saved-flag" aria-hidden="true">⚑</span> שמרתם לראות</h2>'
+   +'<p>הסרטים ששמרתם בדגל · נשמרים במכשיר הזה</p></div>'
    +'<div class="smart-list">'+saved.map(function(x){return smartItemHTML(x.m,x.i,x.e,'saved');}).join('')+'</div>';
  }else{savedSec.hidden=true;savedSec.innerHTML='';}
 }
@@ -1117,55 +1033,20 @@ function updateRowArrows(){
   if(sec)sec.querySelectorAll('[data-scroll]').forEach(function(b){b.hidden=!scrollable;});
  });
 }
-var fEl=document.getElementById('dayFilters'),tEl=document.getElementById('typeFilters');
+var fEl=document.getElementById('dayFilters');
 function paintFilterButtons(){
  fEl.innerHTML=DAYS.map(function(d){return '<button data-day="'+d[0]+'" aria-pressed="'+(d[0]===filter)+'" aria-label="הצגת הקרנות: '+d[1]+'"'+(d[0]===filter?' class="on"':'')+'>'+d[1]+'</button>';}).join('');
- tEl.innerHTML=TYPES.map(function(t){return '<button data-type="'+t[0]+'" aria-pressed="'+(t[0]===typeFilter)+'" aria-label="סינון: '+(t[0]==='all'?'כל הסרטים':t[1])+'"'+(t[0]===typeFilter?' class="on"':'')+'>'+t[1]+'</button>';}).join('');
 }
 fEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;filter=b.dataset.day;
  track('day_filter',{day:filter,value:filter});
  paintFilterButtons();render(true);
  var nb=fEl.querySelector('[data-day="'+filter+'"]');if(nb)nb.focus();});
-tEl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;typeFilter=b.dataset.type;
- track('type_filter',{value:typeFilter});
- if(typeFilter==='dub')altOn=false;
- if(typeFilter==='eng')altOn=true;
- paintFilterButtons();paintDots();render(true);
- if(hiddenVariant(cur)&&ALT[cur]!==undefined)show(ALT[cur]);
- var nb=tEl.querySelector('[data-type="'+typeFilter+'"]');if(nb)nb.focus();});
 function resetFilters(){
- filter='all';typeFilter='all';altOn=false;
+ filter='all';altOn=false;
  track('filter_reset',{});
  paintFilterButtons();paintDots();render(true);
  if(hiddenVariant(cur)&&ALT[cur]!==undefined)show(ALT[cur]);
 }
-var audEl=document.getElementById('audienceChips'),audNote=document.getElementById('audienceNote');
-function paintAudience(){
- audEl.innerHTML=AUDIENCES.map(function(a){
-  var on=audience===a[0];
-  return '<button data-audience="'+a[0]+'" aria-pressed="'+on+'"'+(on?' class="on"':'')
-   +' aria-label="סידור סרטים '+audienceLabel(a[0])+(on?', לחיצה נוספת מבטלת':'')+'">'+a[1]+'</button>';
- }).join('');
- var tue=audience==='seniors'?seniorsTuesday():null;
- if(tue){
-  var p=tue.split('-');
-  audNote.hidden=false;
-  audNote.innerHTML=(dayName(tue)==='היום'?'היום':'ביום שלישי')+' '+p[2]+'.'+p[1]
-   +': <b>שלישי בשלייקס</b> — כרטיס ב־10 ₪ לאזרחים ותיקים לכל הסרטים המוקרנים.';
- }else{audNote.hidden=true;audNote.innerHTML='';}
-}
-audEl.addEventListener('click',function(e){
- var b=e.target.closest('button');if(!b)return;
- audience=audience===b.dataset.audience?null:b.dataset.audience;
- track('audience_click',{value:audience||'none'});
- paintAudience();render();
- var nb=audEl.querySelector('[data-audience="'+b.dataset.audience+'"]');if(nb)nb.focus();
- var live=document.getElementById('live');
- if(live)live.textContent=audience
-  ?('הסרטים המתאימים '+audienceLabel(audience)+' מוצגים ראשונים. כל הסרטים עדיין כאן.')
-  :'בוטל סידור לפי קהל. כל הסרטים מוצגים כרגיל.';
-});
-paintAudience();
 paintFilterButtons();
 render();
 function syncCards(){
@@ -1179,7 +1060,7 @@ var hero=document.getElementById('hero'),vid=document.getElementById('vid'),
     pBtn=document.getElementById('pause'),sBtn=document.getElementById('sound');
 function paintDots(){
  dots.innerHTML=MOVIES.map(function(m,i){
-  return hiddenVariant(i)?'':'<button data-i="'+i+'" aria-label="טריילר: '+esc(m.title)+'"><i></i></button>';
+  return (hiddenVariant(i)||!nextEntry(m))?'':'<button data-i="'+i+'" aria-label="טריילר: '+esc(m.title)+'"><i></i></button>';
  }).join('');
  dots.querySelectorAll('button').forEach(function(d){var on=+d.dataset.i===cur;d.classList.toggle('on',on);if(on)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
 }
@@ -1357,7 +1238,7 @@ function pauseCur(){
 /* background warm-up: create + briefly roll each trailer muted, one at a time */
 function nextVisibleIdx(from){
  var n=from;
- do{n=(n+1)%MOVIES.length;}while(hiddenVariant(n)&&n!==from);
+ do{n=(n+1)%MOVIES.length;}while((hiddenVariant(n)||!nextEntry(MOVIES[n]))&&n!==from);
  return n;
 }
 function scheduleWarm(delay){
@@ -1453,14 +1334,13 @@ function similarity(a,b){
  }
  var na=nextEntry(ma),nb=nextEntry(mb);
  if(na&&nb&&na.s.hall===nb.s.hall)score+=10;
- if(audience&&audienceScore(mb,b)>25)score+=20;
  if(!playedSet[b])score+=8;
  return score;
 }
 function similarNext(from){
  var best=-1,bestScore=0;
  MOVIES.forEach(function(m,i){
-  if(i===from||hiddenVariant(i))return;
+  if(i===from||hiddenVariant(i)||!nextEntry(m))return;
   var s=similarity(from,i);
   if(s>bestScore){bestScore=s;best=i;}
  });
@@ -1489,7 +1369,7 @@ function show(i){
   +(n?'<div class="next">הקרנה קרובה: '+dayName(n.date)+' '+n.time+(rel?' · '+rel:'')+' · '+hallName(n.hall)+'</div>':'<div class="next">ההקרנות עברו</div>')
   +'<div class="hero-btns">'
   +(n?'<button class="btn btn-red" data-book="'+cur+':'+nj+'">🎟 כרטיסים</button>':'')
-  +(ALT[cur]!==undefined?'<button class="btn btn-ghost" data-langtoggle="'+cur+'">'+langLabel(cur)+'</button>':'')
+  +(langAvailable(cur)?'<button class="btn btn-ghost" data-langtoggle="'+cur+'">'+langLabel(cur)+'</button>':'')
   +'</div>';
  dots.querySelectorAll('button').forEach(function(d){var on=+d.dataset.i===cur;d.classList.toggle('on',on);if(on)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});
  document.getElementById('miniTitle').textContent=m.title;
@@ -1571,7 +1451,7 @@ function openDetails(i){
   mf.addEventListener('load',function(){unmuteModal();setTimeout(unmuteModal,700);setTimeout(unmuteModal,1800);});}
  var html='';
  DAYS.slice(1).forEach(function(d){
-   var entries=m.shows.map(function(s,j){return {s:s,j:j};}).filter(function(e){return e.s.date===d[0];});
+   var entries=m.shows.map(function(s,j){return {s:s,j:j};}).filter(function(e){return e.s.date===d[0]&&isFutureShow(e.s);});
    if(!entries.length)return;
    html+='<div class="dayhead">'+dateLabel(d[0])+'</div><div class="chips" tabindex="0" role="group" aria-label="שעות הקרנה '+dateLabel(d[0])+', גללו הצידה לשעות נוספות">'
      +entries.map(function(e){return chip(e.s,i,e.j);}).join('')+'</div>';
@@ -1579,8 +1459,8 @@ function openDetails(i){
  document.getElementById('mDays').innerHTML=html;
  requestAnimationFrame(markChips);
  var langBtn=document.getElementById('mLang');
- langBtn.style.display=ALT[i]!==undefined?'':'none';
- if(ALT[i]!==undefined)langBtn.textContent=langLabel(i);
+ langBtn.style.display=langAvailable(i)?'':'none';
+ if(langAvailable(i))langBtn.textContent=langLabel(i);
  var ne=nextEntry(m),n=ne?ne.s:null,bookBtn=document.getElementById('mBook');
  bookBtn.dataset.j=ne?ne.j:0;
  bookBtn.style.display=n?'':'none';
@@ -1676,8 +1556,8 @@ document.addEventListener('click',function(e){
  if(rst){resetFilters();return;}
  var rem=e.target.closest('[data-remind]');
  if(rem){var rp=rem.dataset.remind.split(':');remindMovie(+rp[0],+rp[1]);return;}
- var heart=e.target.closest('[data-interest]');
- if(heart){toggleInterest(+heart.dataset.interest,heart);return;}
+ var flag=e.target.closest('[data-interest]');
+ if(flag){toggleInterest(+flag.dataset.interest,flag);return;}
  var shr=e.target.closest('[data-share]');
  if(shr){
   var entry=null;
@@ -1796,7 +1676,9 @@ document.getElementById('a11yStatement').onclick=function(){
 };
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)setA11yOpt('stop',true);
 paintControls();
-show(0);
+for(var fi=0;fi<MOVIES.length;fi++){if(!hiddenVariant(fi)&&nextEntry(MOVIES[fi])){cur=fi;break;}}
+paintDots();
+show(cur);
 </script>
 </body>
 </html>
