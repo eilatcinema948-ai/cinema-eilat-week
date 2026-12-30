@@ -683,6 +683,29 @@ html.a11y-stop body::before{transform:none!important}
 }
 @media(min-width:1600px){:root{--shell:1480px;--panel:660px}}
 @media(prefers-reduced-motion:reduce){.soon-item{transition:none}.soon-item:hover{transform:none}}
+
+/* ===== DESKTOP NO-OVERLAP FIX (30.12.2026 screenshot) =====
+   Floating buttons move to the empty top bar, card text never wraps
+   into fragments, uniform card height, safe margins, no h-overflow. */
+@media(min-width:1024px){
+ :root{--shell:min(1320px,100vw);--panel:clamp(440px,38vw,540px)}
+ html,body{overflow-x:clip}
+ .wa{top:8px;bottom:auto;left:calc(var(--gutter) + 16px);z-index:90;min-height:42px;padding:7px 14px}
+ .a11y-btn{top:8px;bottom:auto;right:auto;left:calc(var(--gutter) + 196px);z-index:90;min-height:42px;padding:7px 13px}
+ .a11y-panel{top:62px;bottom:auto;right:auto;left:calc(var(--gutter) + 16px)}
+ body.mini .wa{bottom:auto}
+ .soon-rel,.soon-title{padding-inline-end:0}
+ .card .badge,.card h3{padding-inline-end:0}
+ .soon-info,.card .info{height:88px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden}
+ .soon-rel{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;line-height:1.3}
+ .soon-title,.card .titlebtn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;text-overflow:ellipsis;line-height:1.25;min-height:36px}
+ .soon-meta,.card .nextline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.35;margin-top:auto}
+ .card .badge{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .smart-list,.row{gap:14px}
+ .hero-content{padding-bottom:28px}
+ footer{padding-bottom:36px}
+}
+@media(min-width:1600px){:root{--shell:1380px;--panel:560px}}
 </style>
 </head>
 <body>
@@ -856,7 +879,7 @@ function relLabel(s){
  var hourPart=h===1?'שעה':h===2?'שעתיים':h+' שעות';
  if(m===0)return 'בעוד '+hourPart;
  if(m===30)return 'בעוד '+hourPart+' וחצי';
- return 'בעוד '+hourPart+' ו־'+(m===1?'דקה':m===2?'שתי דקות':m+' דקות');
+ return 'בעוד '+h+':'+(m<10?'0':'')+m+' שעות';
 }
 /* the next screening that has not started yet, or null */
 function nextEntry(m){
@@ -1067,7 +1090,7 @@ var grid=document.getElementById('grid'),filter='all';
 var soonSec=document.getElementById('soonSec'),savedSec=document.getElementById('savedSec');
 function cardHTML(m,i,entries){
  var first=entries.length?entries[0].s:null,rel=first?relLabel(first):'';
- var nextText=first?('הקרנה קרובה: <b>'+dayName(first.date)+' '+first.time+'</b>'+(rel?' · '+rel:'')+' · '+hallName(first.hall))
+ var nextText=first?('<b>'+dayName(first.date)+' '+first.time+'</b>'+(rel?' · '+rel:'')+' · '+hallName(first.hall))
   :'אין הקרנות קרובות';
  return '<article class="card'+(i===cur?' active':'')+'" data-i="'+i+'">'
   +'<div class="cardacts">'+flagBtnHTML(i)+shareBtnHTML(i)+'</div>'
@@ -1138,7 +1161,7 @@ function smartItemHTML(m,i,entry,source){
  var rel=entry?relLabel(entry.s):'';
  var top=entry?(rel||(dayName(entry.s.date)+' '+entry.s.time)):'אין הקרנה קרובה';
  var meta=entry?(dateLabel(entry.s.date)+' · '+entry.s.time+' · '
-   +(entry.s.hall===1?'<span class="vippill">אולם VIP</span>':hallFull(entry.s.hall)))
+   +(entry.s.hall===1?'<span class="vippill">VIP</span>':hallName(entry.s.hall)))
   :'';
  return '<article class="soon-item'+(i===cur?' active':'')+'" data-i="'+i+'">'
   +'<div class="cardacts">'+flagBtnHTML(i)
