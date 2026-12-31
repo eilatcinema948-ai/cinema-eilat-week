@@ -706,6 +706,18 @@ html.a11y-stop body::before{transform:none!important}
  footer{padding-bottom:36px}
 }
 @media(min-width:1600px){:root{--shell:1380px;--panel:560px}}
+
+/* ===== DESKTOP FULL POSTERS 2:3 (31.12.2026 screenshot) =====
+   Posters are portrait artwork: show the whole poster, never crop it
+   into a landscape rectangle. Contain keeps titles/artwork intact even
+   for the few non-2:3 sources, on a deep cinema backdrop. */
+@media(min-width:1024px){
+ .card .posterwrap,.soon-item .posterbtn{background:radial-gradient(120% 90% at 50% 0%,#34101a 0%,#180409 72%)}
+ .card .posterbtn img,.soon-item .posterbtn img{width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;object-position:center;background:transparent}
+ .cardacts{top:8px;inset-inline-end:8px}
+ .iconbtn{width:32px;height:32px;min-height:32px;background:rgba(20,4,7,.62)}
+ .iconbtn svg{width:17px;height:17px}
+}
 </style>
 </head>
 <body>
